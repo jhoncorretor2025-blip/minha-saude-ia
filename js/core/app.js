@@ -58,8 +58,8 @@ function fecharMenus(){
  document.querySelectorAll('#nav .nav-toggle').forEach(b=>{b.classList.remove('open');b.setAttribute('aria-expanded','false')});
 }
 function bodyPick(el,v){$('dLocal').value=v;document.querySelectorAll('.bodymap button').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
-function fmt(d){if(!d)return '—';let x=new Date(d);return isNaN(x)?d:x.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}
-function list(id,a,fn){$(id).innerHTML=a.length?a.slice().reverse().map(fn).join(''):'<div class="empty">Nenhum registro ainda.</div>'}
+function fmt(d){if(!d)return '—';const s=String(d);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(s))return window.MSAUtils?.formatDateBR(s)||s.split('-').reverse().join('/');let x=new Date(d);return isNaN(x)?s:x.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function list(id,a,fn){const empty={listD:['Nenhum sintoma registrado.','Registre sintomas para acompanhar datas, intensidade e evolução.','dor','😣 Registrar sintoma'],listC:['Nenhuma consulta registrada.','Adicione uma consulta ou retorno para manter seu histórico organizado.','consultas','📅 Registrar consulta'],listM:['Nenhum medicamento registrado.','Cadastre os medicamentos que deseja acompanhar.','meds','💊 Registrar medicamento'],listE:['Nenhum exame registrado.','Adicione um exame para guardar data, nome e resultado.','exames','🧪 Registrar exame']}[id];$(id).innerHTML=a.length?a.slice().reverse().map(fn).join(''):empty?'<div class="empty"><b>ℹ️ '+empty[0]+'</b><p>'+empty[1]+'</p><button class="btn secondary small" type="button" onclick="go(\\''+empty[2]+'\\')">'+empty[3]+'</button></div>':'<div class="empty">ℹ️ Nenhum registro nesta lista.</div>'}
 const formatDateBR=window.MSAUtils?.formatDateBR||function(v){if(!v)return 'Data não informada';var s=String(v);var m=s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:s};
 function getNextCare(){
  const p=get(K.p)[0]||{},c=get(K.c),e=get(K.e),vax=get(K.vax),r=get(K.r),items=[];
@@ -165,11 +165,11 @@ function prepararConsulta(){
 function imprimirResumoConsulta(){
  const p=get(K.p)[0]||{},d=get(K.d),m=get(K.m),e=get(K.e),c=get(K.c);
  const li=(arr,fn,empty)=>arr.length?'<ul>'+arr.map(fn).join('')+'</ul>':'<p>'+empty+'</p>';
- const body='<div class="box"><b>Paciente:</b> '+esc(p.nome||'Não informado')+'<br><b>Nascimento:</b> '+esc(p.nasc||'Não informado')+'<br><b>Alergias:</b> '+esc(p.alerg||'Não informado')+'<br><b>Condições informadas:</b> '+esc(p.cond||'Não informado')+'<br><b>Informações importantes:</b> '+esc(p.info||'Não informado')+'</div>'+
- '<h2>😣 Sintomas registrados</h2>'+li(d,x=>'<li><b>'+esc(x.data||'Data não informada')+'</b> — '+esc(x.local||'Local não informado')+'; intensidade '+esc(x.int??'—')+'/10; '+esc(x.tipo||'tipo não informado')+'. '+esc(x.sint||'')+(x.obs?' Observações: '+esc(x.obs):'')+'</li>','Nenhum sintoma registrado.')+
+ const body='<div class="box"><b>Paciente:</b> '+esc(p.nome||'Não informado')+'<br><b>Nascimento:</b> '+esc(p.nasc?formatDateBR(p.nasc):'Não informado')+'<br><b>Alergias:</b> '+esc(p.alerg||'Não informado')+'<br><b>Condições informadas:</b> '+esc(p.cond||'Não informado')+'<br><b>Informações importantes:</b> '+esc(p.info||'Não informado')+'</div>'+
+ '<h2>😣 Sintomas registrados</h2>'+li(d,x=>'<li><b>'+esc(x.data?formatDateBR(x.data):'Data não informada')+'</b> — '+esc(x.local||'Local não informado')+'; intensidade '+esc(x.int??'—')+'/10; '+esc(x.tipo||'tipo não informado')+'. '+esc(x.sint||'')+(x.obs?' Observações: '+esc(x.obs):'')+'</li>','Nenhum sintoma registrado.')+
  '<h2>💊 Medicamentos registrados</h2>'+li(m,x=>'<li><b>'+esc(x.nome||'Nome não informado')+'</b> — '+esc(x.dose||'dose não informada')+'; '+esc(x.freq||'frequência não informada')+(x.inicio?' · início: '+esc(x.inicio):'')+(x.fim?' · fim: '+esc(x.fim):'')+'</li>','Nenhum medicamento registrado.')+
- '<h2>🧪 Exames registrados</h2>'+li(e,x=>'<li><b>'+esc(x.data||'Data não informada')+'</b> — '+esc(x.nome||'Exame sem nome')+': '+esc(x.res||'resultado não informado')+(x.obs?' · '+esc(x.obs):'')+'</li>','Nenhum exame registrado.')+
- '<h2>👨‍⚕️ Consultas registradas</h2>'+li(c,x=>'<li><b>'+esc(x.data||'Data não informada')+'</b> — '+esc(x.esp||'especialidade não informada')+(x.med?' · profissional: '+esc(x.med):'')+(x.mot?' · motivo: '+esc(x.mot):'')+(x.obs?' · observações: '+esc(x.obs):'')+'</li>','Nenhuma consulta registrada.')+
+ '<h2>🧪 Exames registrados</h2>'+li(e,x=>'<li><b>'+esc(x.data?formatDateBR(x.data):'Data não informada')+'</b> — '+esc(x.nome||'Exame sem nome')+': '+esc(x.res||'resultado não informado')+(x.obs?' · '+esc(x.obs):'')+'</li>','Nenhum exame registrado.')+
+ '<h2>👨‍⚕️ Consultas registradas</h2>'+li(c,x=>'<li><b>'+esc(x.data?formatDateBR(x.data):'Data não informada')+'</b> — '+esc(x.esp||'especialidade não informada')+(x.med?' · profissional: '+esc(x.med):'')+(x.mot?' · motivo: '+esc(x.mot):'')+(x.obs?' · observações: '+esc(x.obs):'')+'</li>','Nenhuma consulta registrada.')+
  '<h2>💬 Perguntas para discutir com o profissional</h2><ol><li>Quais hipóteses precisam ser consideradas para os sintomas relatados?</li><li>Há sinais de alerta específicos que devo observar?</li><li>Meus medicamentos e exames precisam de revisão?</li><li>Qual é o próximo passo recomendado e quando devo retornar?</li></ol>';
  if(typeof openReport==='function')openReport('Resumo para consulta médica',body);
  else alert('Não foi possível abrir a impressão agora. Tente novamente ou use a seção Relatórios.');
@@ -488,7 +488,7 @@ mostrarBoasVindasSeNecessario();
 let d=get(K.d),c=get(K.c),m=get(K.m),e=get(K.e);
 const tlTodos=buildTimeline('todos');$('nD').textContent=tlTodos.filter(x=>x.type==='sintomas').length;$('nC').textContent=tlTodos.filter(x=>x.type==='consultas').length;$('nM').textContent=tlTodos.filter(x=>x.type==='medicamentos').length;$('nE').textContent=tlTodos.filter(x=>x.type==='exames').length;
 list('listD',d,x=>{const n=Number(x.int),invalid=!x.data||!x.local||!Number.isFinite(n)||n<1||n>10;return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>😣 ${esc(x.local||'Local não informado')}</b><span class="tag">${invalid?'⚠️ Revisar':n+'/10'}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'} · ${esc(x.tipo||'Tipo não informado')} · ${esc(x.freq||'Frequência não informada')}<br>${esc(x.sint||'Sem sintomas associados')}<br>${esc(x.gatilho||'')} ${esc(x.obs||'')}</p></div>`});
-list('listC',c,x=>{const invalid=!x.data||(!x.esp&&!x.med&&!x.mot);return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>👨‍⚕️ ${esc(x.esp||'Consulta')}</b><span class="tag">${invalid?'⚠️ Revisar':x.data}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'} · ${esc(x.med||'Médico não informado')} · ${esc(x.mot||'Motivo não informado')}<br><b>Perguntas:</b> ${esc(x.perg||'—')}<br><b>Orientações:</b> ${esc(x.obs||'—')}<br>${x.ret?'Retorno: '+x.ret:''}</p></div>`});
+list('listC',c,x=>{const invalid=!x.data||(!x.esp&&!x.med&&!x.mot);return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>👨‍⚕️ ${esc(x.esp||'Consulta')}</b><span class="tag">${invalid?'⚠️ Revisar':formatDateBR(x.data)}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'} · ${esc(x.med||'Médico não informado')} · ${esc(x.mot||'Motivo não informado')}<br><b>Perguntas:</b> ${esc(x.perg||'—')}<br><b>Orientações:</b> ${esc(x.obs||'—')}<br>${x.ret?'Retorno: '+formatDateBR(x.ret):''}</p></div>`});
 list('listM',m,x=>{const invalid=!x.nome;return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>💊 ${esc(x.nome||'Medicamento')}</b><span class="tag">${invalid?'⚠️ Revisar':esc(x.dose||'')}</span></div><p>${esc(x.freq||'Frequência não informada')} · ${x.inicio||'—'} até ${x.fim||'—'}<br>Prescrito por: ${esc(x.pres||'—')}<br>${esc(x.obs||'')}</p></div>`});
 list('listE',e,x=>{const invalid=!x.nome||!x.data||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x.data||''));const labels={agendado:'Agendado',realizado:'Realizado',aguardando_resultado:'Aguardando resultado',resultado_disponivel:'Resultado disponível'};const status=labels[x.status]||'Status não informado';return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>🧪 ${esc(x.nome||'Exame')}</b><span class="tag">${invalid?'⚠️ Revisar':esc(status)}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'}<br><b>Status:</b> ${esc(status)}<br><b>Resultado:</b> ${esc(x.res||'Resultado não informado')}<br>${esc(x.obs||'')}</p></div>`});
 const dataTimelineValida=v=>{
@@ -643,7 +643,7 @@ function atualizarDashboard(){
      wc.innerHTML=peso.map(x=>{
        const n=parseFloat(String(x.peso).replace(',','.'));if(isNaN(n))return '';
        const h=Math.max(12,Math.round(((n-min)/range)*78+20));
-       const lab=String(x.data||'').slice(0,5);
+       const lab=formatDateBR(x.data||'');
        return '<div class="dash-bar-wrap"><div class="dash-bar" title="'+n+' kg" style="height:'+h+'px"></div><span class="dash-bar-label">'+n+'kg</span><span class="dash-bar-label">'+lab+'</span></div>';
      }).join('');
    }
@@ -654,11 +654,11 @@ function healthText(){
  const completude=calcularCompletudeSaude();
  const appVersion=(typeof APP_VERSION!=='undefined'&&APP_VERSION)||window.MSA_VERSION||'';
  const lines=['MINHA SAÚDE IA — RESUMO DE DADOS','Versão do sistema: '+appVersion,'Completude da ficha: '+completude.percentual+'% ('+completude.preenchidos+'/'+completude.total+' itens avaliados)','Gerado em: '+new Date().toLocaleString('pt-BR'),'','[PERFIL]','Nome: '+(p.nome||'Não informado'),'Nascimento: '+(p.nasc||'Não informado'),'Idade: '+(p.idade||'Não informado'),'Sexo: '+(p.sexo||'Não informado'),'Tipo sanguíneo: '+(p.sangue||'Não informado'),'Altura: '+(p.altura||'Não informado'),'Peso: '+(p.peso||'Não informado'),'Objetivo corporal: '+(p.objetivoCorporal||'Não informado'),'Academia: '+(p.academia||'Não informado'),'Frequência academia: '+(p.academiaFreq||'Não informado'),'Atividade física: '+(p.atividadeFisica||'Não informado'),'Trabalho: '+(p.trabalhoTipo||'Não informado'),'Horas sentado: '+(p.horasSentado||'Não informado'),'Horas em pé: '+(p.horasPe||'Não informado'),'Água por dia: '+(p.aguaDia||'Não informado'),'Frequência urinária (opcional): '+(p.urinaDia||'Não informado'),'Frequência de evacuação (opcional): '+(p.evacuacaoDia||'Não informado'),'Exposição a calor/suor: '+(p.calorSuor||'Não informado'),'Alimentação: '+(p.alimentacao||'Não informado'),'Alergias: '+(p.alerg||'Não informado'),'Condições: '+(p.cond||'Não informado'),'Cirurgias/internações: '+(p.circ||'Não informado'),'Informações importantes: '+(p.info||'Não informado'),'Uso de Dorcelax: '+(p.dorcelaxFreq||'Não informado'),'Uso de paracetamol: '+(p.paracetamolFreq||'Não informado'),'Outros remédios para dor/febre: '+(p.outrosDor||'Não informado'),'Já teve catapora: '+(p.catapora||'Não informado'),'Quando teve catapora: '+(p.cataporaQuando||'Não informado'),'','[SINTOMAS]'];
- lines.push(...(d.length?d.map(x=>x.data+' | '+x.local+' | intensidade '+x.int+'/10 | '+x.tipo+' | '+(x.sint||'')):['Nenhum registro.']));
- lines.push('','[CONSULTAS]');lines.push(...(c.length?c.map(x=>x.data+' | '+x.esp+' | '+(x.med||'')+' | Motivo: '+(x.mot||'')+' | Perguntas: '+(x.perg||'')+' | Orientações: '+(x.obs||'')+' | Retorno: '+(x.ret||'')):['Nenhum registro.']));
+ lines.push(...(d.length?d.map(x=>formatDateBR(x.data)+' | '+x.local+' | intensidade '+x.int+'/10 | '+x.tipo+' | '+(x.sint||'')):['Nenhum registro.']));
+ lines.push('','[CONSULTAS]');lines.push(...(c.length?c.map(x=>formatDateBR(x.data)+' | '+x.esp+' | '+(x.med||'')+' | Motivo: '+(x.mot||'')+' | Perguntas: '+(x.perg||'')+' | Orientações: '+(x.obs||'')+' | Retorno: '+(x.ret||'')):['Nenhum registro.']));
  lines.push('','[MEDICAMENTOS]');lines.push(...(m.length?m.map(x=>x.nome+' | Dose: '+(x.dose||'')+' | Frequência: '+(x.freq||'')+' | Início: '+(x.inicio||'')+' | Fim: '+(x.fim||'')+' | Prescrito por: '+(x.pres||'')):['Nenhum registro.']));
- lines.push('','[EXAMES]');lines.push(...(e.length?e.map(x=>x.data+' | '+x.nome+' | Resultado: '+(x.res||'')+' | Observações: '+(x.obs||'')):['Nenhum registro.']));
- lines.push('','[SINAIS VITAIS]');lines.push(...(v.length?v.map(x=>x.data+' | Peso: '+(x.peso||'')+' | Pressão: '+(x.pressao||'')+' | FC: '+(x.fc||'')+' | Temp: '+(x.temp||'')+' | Glicemia: '+(x.glic||'')+' | Saturação: '+(x.sat||'')+' | '+(x.obs||'')):['Nenhum registro.']));
+ lines.push('','[EXAMES]');lines.push(...(e.length?e.map(x=>formatDateBR(x.data)+' | '+x.nome+' | Resultado: '+(x.res||'')+' | Observações: '+(x.obs||'')):['Nenhum registro.']));
+ lines.push('','[SINAIS VITAIS]');lines.push(...(v.length?v.map(x=>formatDateBR(x.data)+' | Peso: '+(x.peso||'')+' | Pressão: '+(x.pressao||'')+' | FC: '+(x.fc||'')+' | Temp: '+(x.temp||'')+' | Glicemia: '+(x.glic||'')+' | Saturação: '+(x.sat||'')+' | '+(x.obs||'')):['Nenhum registro.']));
  lines.push('','[VACINAS]');lines.push(...(vax.length?vax.map(x=>x.nome+' | '+(x.data||'')+' | '+(x.obs||'')):['Nenhum registro.']));
  lines.push('','[HISTÓRICO FAMILIAR]');lines.push(...(fam.length?fam.map(x=>x.parente+': '+x.info):['Nenhum registro.']));
  lines.push('','[SONO E BEM-ESTAR]');
@@ -674,7 +674,7 @@ function healthText(){
    lines.push('🌙 Rotina habitual de sono: Não informada.');
  }
  lines.push('ℹ️ O tempo habitual de sono é apresentado para acompanhamento do padrão de descanso e pode ser comparado com sintomas e bem-estar registrados. Este dado, isoladamente, não diagnostica doenças nem determina a causa de estresse ou outros sintomas.');
- lines.push('','[LEMBRETES]');lines.push(...(r.length?r.map(x=>x.data+' | '+x.tipo+' | '+x.nome):['Nenhum registro.']));
+ lines.push('','[LEMBRETES]');lines.push(...(r.length?r.map(x=>formatDateBR(x.data)+' | '+x.tipo+' | '+x.nome):['Nenhum registro.']));
  lines.push('','Este arquivo organiza informações registradas pelo usuário e não constitui diagnóstico, prescrição ou laudo.');
  return lines.join('\n');
 }
@@ -1119,7 +1119,7 @@ function renderNovosModulos(){
   : '⏱️ '+esc(x.horas||'—')+' h · qualidade '+esc(x.qual||'—')+'/10 · despertares '+esc(x.despert||'0');
  return '<div class="item"><b>😴 '+(x.habitual?'Rotina habitual':'Registro de sono')+'</b><p>'+detalhes+(x.habitual?' · 📅 Todos os dias':(x.data?' · 📅 '+esc(x.data):''))+(x.obs?' · 📝 '+esc(x.obs):'')+'</p></div>';
 });
- if($('bemList'))$('bemList').innerHTML=rev(K.bem,x=>'<div class="item"><b>🧠 '+esc(x.data||'Data não informada')+'</b><p>Período avaliado: últimos 14 dias · Estresse: '+esc(x.estresse||'Não respondido')+' · Ansiedade: '+esc(x.ansiedade||'Não respondida')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
+ if($('bemList'))$('bemList').innerHTML=rev(K.bem,x=>'<div class="item"><b>🧠 '+esc(x.data?formatDateBR(x.data):'Data não informada')+'</b><p>Período avaliado: últimos 14 dias · Estresse: '+esc(x.estresse||'Não respondido')+' · Ansiedade: '+esc(x.ansiedade||'Não respondida')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
  if($('gatList'))$('gatList').innerHTML=rev(K.gat,x=>'<div class="item"><b>🎯 '+esc(x.gatilho)+'</b><p>'+esc(x.data)+' · sintoma: '+esc(x.sintoma||'—')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
  if($('famListPage'))$('famListPage').innerHTML=rev(K.fam,x=>'<div class="item"><b>🧬 '+esc(x.parente)+'</b><p>'+esc(x.info||x.cond||'')+(x.idade?' · diagnóstico aos '+esc(x.idade)+' anos':'')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
  if($('lembListPage'))$('lembListPage').innerHTML=rev(K.r,x=>'<div class="item"><b>🔔 '+esc(x.nome)+'</b><p>'+esc(x.data||'')+' · '+esc(x.tipo||'')+'</p></div>');
