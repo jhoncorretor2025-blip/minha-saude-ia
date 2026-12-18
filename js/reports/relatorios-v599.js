@@ -1,4 +1,4 @@
-/* Minha Saúde IA — Relatórios V5.99 */
+/* Minha Saúde IA — Relatórios V7.93 */
 'use strict';
 const reportDateBR=v=>{if(!v)return '—';const s=String(v).slice(0,10),p=s.split('-'),out=p.length===3&&p[0].length===4?p[2]+'/'+p[1]+'/'+p[0]:String(v);return String(out).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')};
 /* V4.4: auto-update and force-refresh */
