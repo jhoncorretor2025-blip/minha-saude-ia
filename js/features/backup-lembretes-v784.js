@@ -131,12 +131,12 @@ function atualizarRotulosCal(){
 }
 
 /* ======================= backup fora do navegador ======================= */
-function infoBackup(){try{return window.msaBackupInfo?window.msaBackupInfo():null}catch(e){return null}}
+function infoBackup(){try{var i=window.msaBackupInfo?window.msaBackupInfo():null;if(i&&i.ultimo)return i;var raw=window.msaStorage&&window.msaStorage.getItem('msa2_backup_last_export_at'),d=raw?new Date(raw):null;return {ativo:true,dias:7,ultimo:d&&isFinite(d.getTime())?d:null}}catch(e){return {ativo:true,dias:7,ultimo:null}}}
 function diasDesde(d){return d?Math.max(0,Math.floor((Date.now()-d.getTime())/86400000)):null}
 function htmlStatusBackup(){
   var i=infoBackup();if(!i)return '';
   var d=diasDesde(i.ultimo);
-  if(d===null)return '⚠️ Você ainda não gerou nenhum backup neste navegador.';
+  if(d===null)return '⚠️ Nenhum backup exportado ainda. Faça backup agora para proteger seus registros.';
   var quando=d===0?'hoje':(d===1?'ontem':'há '+d+' dias');
   return (i.ativo&&d>=i.dias?'⚠️':'✅')+' Último backup: <b>'+quando+'</b> ('+i.ultimo.toLocaleDateString('pt-BR')+')'+(i.ativo?'. Lembrete a cada <b>'+i.dias+' dias</b>.':'. Lembrete desligado.');
 }
@@ -247,7 +247,7 @@ document.addEventListener('click',function(e){
   if(b.hasAttribute('data-bk-cal')){var q=b.getAttribute('data-bk-cal');baixarICS(q==='tudo'?null:[q],'minha-saude-'+(q==='tudo'?'lembretes':q)+'.ics');return}
   var a=b.getAttribute('data-bk');
   if(a==='enviar')enviarBackup();
-  else if(a==='salvar'){if(typeof window.exportarJSONCompleto==='function')window.exportarJSONCompleto()}
+  else if(a==='salvar'){if(typeof window.exportarJSONCompleto==='function'){window.exportarJSONCompleto();marcarBackupFeito()}}
   else if(a==='instalar')instalar();
 });
 document.addEventListener('change',function(e){
