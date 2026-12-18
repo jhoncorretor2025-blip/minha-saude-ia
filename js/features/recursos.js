@@ -102,12 +102,12 @@ function backupLastExport(){
    const semDados=typeof window.msaTotalRegistrosBackup==='function'&&window.msaTotalRegistrosBackup()===0;
    const recente=typeof window.msaQuickRecente==='function'&&window.msaQuickRecente(2);
    if(semDados||recente){message='💾 Quando você tiver registros, guarde uma cópia (backup) aqui para não perder nada.';style='safe';}
-   else{message='⚠️ Você ainda não registrou um backup gerado neste navegador. Faça uma cópia agora para proteger seu histórico.';style='warn';}
+   else{message='⚠️ Nenhum backup exportado ainda. Faça uma cópia agora para proteger seu histórico.';style='warn';}
   }
  else{
   const days=Math.max(0,Math.floor((now-last)/day));
   if(days>=backupFreqDays()){message='⚠️ Seu último backup foi gerado há '+days+' dia(s). Recomendamos criar uma nova cópia agora.';style='warn';}
-  else{message='✅ Último backup gerado em '+last.toLocaleDateString('pt-BR')+'. O próximo lembrete será exibido quando completar '+backupFreqDays()+' dias.';style='safe';}
+  else{message='✅ Último backup: '+last.toLocaleDateString('pt-BR')+'. O próximo lembrete será exibido quando completar '+backupFreqDays()+' dias.';style='safe';}
  }
  ['msaBackupHomeStatus','msaBackupSettingsStatus'].forEach(id=>{
   const el=document.getElementById(id);if(el){el.className='alert '+style;el.textContent=message;el.setAttribute('role','status')}
