@@ -128,8 +128,9 @@ function restaurarBackup(ev){
   const listas=['dores','consultas','medicamentos','exames'];
   const valido=x&&typeof x==='object'&&!Array.isArray(x)&&versao===4&&listas.every(k=>Array.isArray(x[k]))&&(x.perfil===undefined||Array.isArray(x.perfil))&&(x.medidasCorporais===undefined||Array.isArray(x.medidasCorporais));
   if(!valido){alert('❌ Backup incompatível ou incompleto. Esperado formato versão 4 com listas válidas de sintomas, consultas, medicamentos e exames. Nada foi substituído.');return}
-  const contagem=listas.map(k=>k+': '+x[k].length).concat(['perfil: '+(x.perfil||[]).length,'medidas corporais: '+(x.medidasCorporais||[]).length]);
-  if(!confirm('🔎 PRÉVIA DO BACKUP\n\n'+contagem.join('\n')+'\n\nTotal de registros: '+listas.reduce((n,k)=>n+x[k].length,0)+(x.perfil||[]).length+(x.medidasCorporais||[]).length+'\n\nA restauração SUBSTITUI os dados dessas categorias neste perfil. Faça backup atual antes. Deseja continuar?'))return;
+   const contagem=listas.map(k=>k+': '+x[k].length).concat(['perfil: '+(x.perfil||[]).length,'medidas corporais: '+(x.medidasCorporais||[]).length]);
+   const totalRegistros=listas.reduce((n,k)=>n+x[k].length,0)+(x.perfil||[]).length+(x.medidasCorporais||[]).length;
+   if(!confirm('🔎 PRÉVIA DO BACKUP\n\n'+contagem.join('\n')+'\n\nTotal de registros: '+totalRegistros+'\n\nA restauração SUBSTITUI os dados dessas categorias neste perfil. Faça backup atual antes. Deseja continuar?'))return;
   const chaves=[K.d,K.c,K.m,K.e,K.p,K.medidas],novos=[x.dores,x.consultas,x.medicamentos,x.exames,x.perfil||[],x.medidasCorporais||[]];
   const anteriores=chaves.map(k=>window.MSAStorage.get(k));
   try{
