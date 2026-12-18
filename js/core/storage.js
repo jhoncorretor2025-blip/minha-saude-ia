@@ -11,31 +11,40 @@ const SCOPED=new Set([
 'msa2_gatilhos','msa2_medicamentos_rotina','msa2_medicamentos_tomados','msa2_anticoncepcional',
 'msa2_medidas_corporais','msa2_medidas','msa2_medicos_cadastrados','msa2_humor','msa2_metas_pessoais','msa2_historico_alteracoes','msa2_preferencias','msa2_historico_medico','msa2_alergias','msa2_condicoes','msa2_emergencia','msa2_atividade_fisica','msa2_alimentacao','msa2_peso','msa2_cintura','msa2_pressao','msa2_glicemia','msa2_documentos_medicos','msa2_alertas_saude','msa2_perguntas_consulta','msa2_integridade_lixeira'
 ]);
+function backupCorrompido(k,raw){
+ if(raw===null||raw===undefined)return false;
+ try{window.msaStorage.setItem(k+'__corrompido_backup_'+Date.now(),String(raw));return true}catch(e){console.warn('[Minha Saúde IA] cópia do dado corrompido indisponível:',k,e);return false}
+}
 function parse(raw){try{return raw?JSON.parse(raw):null}catch(e){return null}}
+function falhaDeGravacao(k,e){
+ console.error('[Minha Saúde IA] falha ao salvar',k,e);
+ const msg='⚠️ Não consegui salvar neste aparelho — faça backup/exporte agora. O conteúdo digitado foi mantido na tela; tente novamente após liberar espaço ou verificar as permissões do navegador.';
+ try{if(window.msaToast)window.msaToast(msg);else if(!window.__msaStorageErrorAlert){window.__msaStorageErrorAlert=true;alert(msg);setTimeout(()=>{window.__msaStorageErrorAlert=false},5000)}}catch(_){}
+}
 function globalGet(k){
+ let raw=null;
  try{
-  let raw=window.msaStorage.getItem(k);
-  if(!raw){const legacy=Object.keys(LEGACY_KEYS).find(x=>LEGACY_KEYS[x]===k&&window.msaStorage.getItem(x));if(legacy){raw=window.msaStorage.getItem(legacy);try{window.msaStorage.setItem(k,raw)}catch(e){}}}
-  if(!raw)return [];
-  const parsed=JSON.parse(raw);
+  raw=window.msaStorage.getItem(k);
+  if(raw===null){const legacy=Object.keys(LEGACY_KEYS).find(x=>LEGACY_KEYS[x]===k&&window.msaStorage.getItem(x));if(legacy){raw=window.msaStorage.getItem(legacy);try{window.msaStorage.setItem(k,raw)}catch(e){console.warn('[Minha Saúde IA] migração não concluída',k,e)}}}
+  if(raw===null||raw==='')return k==='msa2_humor'?{}:[];
+  let parsed;try{parsed=JSON.parse(raw)}catch(e){backupCorrompido(k,raw);console.warn('[Minha Saúde IA] JSON corrompido preservado:',k,e);return k==='msa2_humor'?{}:[]}
+  if(k==='msa2_humor'){if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))return parsed;backupCorrompido(k,raw);return {}}
   if(Array.isArray(parsed))return parsed;
   if(k===K.p&&parsed&&typeof parsed==='object')return [parsed];
-  if(k==='msa2_humor'&&parsed&&typeof parsed==='object')return parsed;
-  return [];
- }catch(e){console.warn('[Minha Saúde IA] leitura protegida:',k,e);return []}
+  backupCorrompido(k,raw);console.warn('[Minha Saúde IA] formato inesperado preservado:',k);return [];
+ }catch(e){console.warn('[Minha Saúde IA] leitura protegida:',k,e);return k==='msa2_humor'?{}:[]}
 }
 function globalSet(k,v){
- const json=JSON.stringify(v);
+ let json;try{json=JSON.stringify(v);if(typeof json!=='string')throw new Error('Conteúdo não serializável')}catch(e){falhaDeGravacao(k,e);return false}
  try{
   const old=window.msaStorage.getItem(k);
-  if(old&&old!==json&&old.length<=300000&&!k.startsWith('msa2_backup_'))window.msaStorage.setItem('msa2_backup_'+k,old);
+  if(old&&old!==json&&old.length<=300000&&!k.startsWith('msa2_backup_'))try{window.msaStorage.setItem('msa2_backup_'+k,old)}catch(e){console.warn('[Minha Saúde IA] cópia preventiva não coube; preservando tentativa principal',k,e)}
   window.msaStorage.setItem(k,json);
-  const confirmado=window.msaStorage.getItem(k);
-  if(confirmado!==json){if(old!==null&&old!==undefined)window.msaStorage.setItem(k,old);else window.msaStorage.removeItem(k);console.error('[Minha Saúde IA] gravação não confirmada',k);return false}
+  if(window.msaStorage.getItem(k)!==json){falhaDeGravacao(k,new Error('Gravação não confirmada'));return false}
   return true;
- }catch(e){console.error('[Minha Saúde IA] falha ao salvar',k,e);return false}
+ }catch(e){falhaDeGravacao(k,e);return false}
 }
-function selectedId(){const raw=window.msaStorage.getItem(SELECTED);const v=parse(raw);return String(v||'')}
+function selectedId(){try{const v=parse(window.msaStorage.getItem(SELECTED));return typeof v==='string'?v:''}catch(e){console.warn('[Minha Saúde IA] perfil selecionado indisponível',e);return ''}}
 function scopedKey(k){const id=selectedId(),healthAlert=/^msa2_(?:alerta_|anticoncepcional_alerta_)/.test(k);return id&&(SCOPED.has(k)||healthAlert)?SPACE+'_'+encodeURIComponent(id)+'_'+k:k}
 function seedFamilySpace(id,k){
  const families=globalGet(FAMILIES),p=families.find(x=>String(x&&x.id)===String(id));
@@ -74,8 +83,8 @@ function seedFamilySpace(id,k){
 function get(k){
  const physical=scopedKey(k);
  if(physical!==k){
-  const raw=window.msaStorage.getItem(physical);
-  if(raw!==null)return k==='msa2_humor'?parse(raw):globalGet(physical);
+  let raw=null;try{raw=window.msaStorage.getItem(physical)}catch(e){console.warn('[Minha Saúde IA] leitura de perfil protegida',physical,e);return k==='msa2_humor'?{}:[]}
+  if(raw!==null)return globalGet(physical);
   const id=selectedId(),seed=seedFamilySpace(id,k);
   if(seed!==undefined){globalSet(physical,seed);return seed}
   return [];
@@ -102,7 +111,7 @@ function syncSelectedFamilyProfile(){
  ['nome','nasc','idade','sexo','peso','altura','sangue','foto','alerg','cond','emerg','tel','circ','info','supl'].forEach(k=>{if(member[k]!==undefined&&member[k]!==null)profile[k]=member[k]});
  globalSet(key,[profile]);
 }
-function set(k,v){const ok=globalSet(scopedKey(k),v);if(ok)syncFamilyMirror(k,v);return ok}
+function set(k,v){const physical=scopedKey(k),ok=globalSet(physical,v);if(!ok)throw new Error('Não consegui salvar neste aparelho — faça backup/exporte agora.');syncFamilyMirror(k,v);return true}
 function remove(k){try{return window.msaStorage.removeItem(scopedKey(k))===undefined}catch(e){return false}}
 function has(k){try{return window.msaStorage.getItem(scopedKey(k))!==null}catch(e){return false}}
 function clear(k){return remove(k)}
