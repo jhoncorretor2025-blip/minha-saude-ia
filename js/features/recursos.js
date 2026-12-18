@@ -1,4 +1,4 @@
-/* Minha Saúde IA — recursos complementares V6.07
+/* Minha Saúde IA — recursos complementares V7.93
  * Módulo independente para manter novas funções separadas do app principal.
  * Não usa servidor nem API key. Dados permanecem no navegador.
  */
