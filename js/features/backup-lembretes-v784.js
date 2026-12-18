@@ -265,3 +265,10 @@ function iniciar(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(iniciar,300)},{once:true});else setTimeout(iniciar,300);
 })();
+
+/* V7.91 — lembretes vencidos permanecem visíveis na central de avisos. */
+(function(){
+function vencidos(){var list=document.getElementById('healthAlertsList');if(!list)return;var key=window.MSA_K?.r||'msa2_lembretes',a=window.MSAStorage?.get(key);if(!Array.isArray(a))return;var now=Date.now(),html=a.map(function(x,i){var d=new Date(x.data).getTime();if(!Number.isFinite(d)||d>=now||x.concluido||x.concluido===true)return '';return '<div class="item" data-lembrete-vencido="'+i+'"><div class="itemtop"><b>🔔 '+String(x.nome||'Lembrete').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</b><span class="tag">Vencido</span></div><p>'+String(x.data||'')+' · '+String(x.tipo||'Lembrete')+'</p><div class="row"><button type="button" class="btn secondary" data-msa-concluir="'+i+'">Concluir</button></div></div>'}).filter(Boolean).join('');if(html){var marker=document.getElementById('msaV791Overdue');if(!marker){marker=document.createElement('div');marker.id='msaV791Overdue';list.prepend(marker)}marker.innerHTML=html;marker.querySelectorAll('[data-msa-concluir]').forEach(function(b){b.onclick=function(){var items=window.MSAStorage.get(key)||[],it=items[+b.dataset.msaConcluir];if(it){it.concluido=true;window.MSAStorage.set(key,items);vencidos();if(window.msaToast)window.msaToast('Lembrete concluído.')}}})}else{var old=document.getElementById('msaV791Overdue');if(old)old.remove()}}
+var old=window.renderAvisos;window.renderAvisos=function(){if(typeof old==='function')old();vencidos()};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vencidos,{once:true});else setTimeout(vencidos,0);
+})();
