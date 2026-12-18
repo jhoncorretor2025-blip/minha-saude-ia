@@ -920,3 +920,16 @@ img,svg,video,canvas{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* V7.92 — legibilidade em telas estreitas, contraste e impressão */
+:root{--muted:#536174;--msa-text-muted:#536174}
+.muted,.empty,.item p,.dash-metric span,.dash-metric small,.dash-mini span,.dash-chart-head span,.dash-bar-label,.smart-item small,.timeline-date,.timeline-content small,.msa-data-item-meta{color:#475569}
+.tag,.dash-badge{color:#1e3a8a;background:#e8efff;border:1px solid #c7d7fe}
+.btn.secondary,a[role="button"]{text-decoration:underline;text-underline-offset:2px}
+.alert:before{content:"ℹ️ ";font-weight:800}.alert.danger:before,.danger.alert:before{content:"⚠️ "}.alert.warn:before,.warn.alert:before{content:"⚠️ "}
+.dash-metric,.dash-mini,.smart-kpi,.metric-kpi,.item,.card{min-width:0;overflow-wrap:anywhere}
+.dash-metric b,.dash-mini strong,.smart-kpi b,.metric-kpi b{overflow-wrap:anywhere;word-break:normal}
+.dash-bars,.bars{min-width:0;max-width:100%;overflow:hidden}.dash-bar-label{max-width:100%;font-size:11px;overflow-wrap:anywhere}
+@media(max-width:390px){.dash-grid,.dash-insights,.smart-summary,.metric-panel,.body-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-metric{padding:9px}.dash-metric b{font-size:clamp(19px,6vw,23px)}.dash-metric span,.dash-metric small,.dash-mini span{font-size:12px}.itemtop{flex-wrap:wrap}.itemtop>*{min-width:0;overflow-wrap:anywhere}.smart-item{align-items:flex-start;flex-wrap:wrap}.smart-date{max-width:100%;overflow-wrap:anywhere}.row>.btn{flex:1 1 100%}}
+body.msa-dark #home .metric-kpi span{color:#cbd5e1!important}
+@media print{@page{margin:12mm}html,body{background:#fff!important;color:#000!important;max-width:none!important;overflow:visible!important}body *{color:#000!important;text-shadow:none!important;box-shadow:none!important}nav,header,footer,button,.btn,.msa-mobile-bar,.msa-mobile-drawer,.msa-mobile-backdrop,.msa-update-fab,.msa-home-modal,.msa-modal-overlay,.no-print{display:none!important}.card,.item,.alert,.metric-kpi,.dash-metric,.dash-mini{background:#fff!important;border-color:#999!important;break-inside:avoid;page-break-inside:avoid}.timeline-row,.timeline-content,.smart-item,li,tr{break-inside:avoid;page-break-inside:avoid}table{width:100%!important;border-collapse:collapse!important}thead{display:table-header-group}tfoot{display:table-footer-group}th,td{color:#000!important;background:#fff!important;border:1px solid #777!important}a{text-decoration:underline!important;color:#000!important}}
