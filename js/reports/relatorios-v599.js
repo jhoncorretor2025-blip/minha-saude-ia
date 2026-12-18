@@ -1,6 +1,6 @@
 /* Minha Saúde IA — Relatórios V5.99 */
 'use strict';
-const reportDateBR=v=>{if(!v)return '—';const s=String(v).slice(0,10),p=s.split('-'),out=p.length===3&&p[0].length===4?p[2]+'/'+p[1]+'/'+p[0]:String(v);return String(out).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]))};
+const reportDateBR=v=>{if(!v)return '—';const s=String(v).slice(0,10),p=s.split('-'),out=p.length===3&&p[0].length===4?p[2]+'/'+p[1]+'/'+p[0]:String(v);return String(out).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')};
 /* V4.4: auto-update and force-refresh */
 function forcarAtualizacao(){
  const u=new URL(window.location.href);const clean=u.origin+u.pathname+u.search; if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>caches&&caches.keys?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):null).finally(()=>window.location.replace(clean));}else window.location.replace(clean);
