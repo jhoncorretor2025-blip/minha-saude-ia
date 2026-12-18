@@ -2598,7 +2598,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 'use strict';
 const map={dor:'msa2_dores',meds:'msa2_meds',consultas:'msa2_consultas',exames:'msa2_exames',acompanhamento:'msa2_vitais',agua:'msa2_hidratacao',sono:'msa2_sono',medidas:'msa2_medidas'};
-function arr(k){try{const v=localStorage.getItem(k);const x=v?JSON.parse(v):[];return Array.isArray(x)?x:[]}catch(e){return[]}}
+function arr(k){let v=null;try{v=localStorage.getItem(k);const x=v?JSON.parse(v):[];if(Array.isArray(x))return x;if(v!==null){try{localStorage.setItem(k+'__corrompido_backup_'+Date.now(),v)}catch(_){}}return[]}catch(e){if(v!==null){try{localStorage.setItem(k+'__corrompido_backup_'+Date.now(),v)}catch(_){}}return[]}}
 function sectionFromForm(f){let el=f;while(el&&el!==document.body){if(el.id)return el.id;el=el.parentElement}return''}
 function setup(){
  document.querySelectorAll('form').forEach(function(form){
