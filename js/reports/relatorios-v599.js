@@ -160,7 +160,7 @@ function csv(type){
 function salvarPin(){
  const a=$('pinNovo').value,b=$('pinConf').value;
  if(!/^\d{4,8}$/.test(a)||a!==b){alert('Use um PIN de 4 a 8 números e confirme corretamente.');return}
- localStorage.setItem('msa2_pin',a);alert('PIN ativado. Ao abrir novamente, o site solicitará o PIN.');updatePinStatus();
+ try{localStorage.setItem('msa2_pin',a);alert('PIN ativado. Ao abrir novamente, o site solicitará o PIN.');updatePinStatus()}catch(e){alert('⚠️ Não consegui salvar neste aparelho — faça backup/exporte agora. O PIN não foi ativado.')}
 }
 function removerPin(){if(!localStorage.getItem('msa2_pin'))return alert('Não há PIN ativo.');if(prompt('Digite o PIN atual para desativar:')===localStorage.getItem('msa2_pin')){localStorage.removeItem('msa2_pin');alert('PIN desativado.');updatePinStatus()}else alert('PIN incorreto.')}
 function updatePinStatus(){if($('pinStatus'))$('pinStatus').textContent=localStorage.getItem('msa2_pin')?'🔒 PIN ativo neste navegador.':'🔓 PIN não configurado.'}
