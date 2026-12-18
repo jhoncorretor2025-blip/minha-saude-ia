@@ -880,8 +880,8 @@ function exportarPDFCompleto(){
  try{window.print()}catch(e){cleanup();alert('Não foi possível abrir a impressão. Tente novamente.')}
 }
 
-function abrirCartaoEmergencia(){const p=get(K.p)[0]||{},m=get(K.m);const body='<div class="box"><h2>🚨 Informações de emergência</h2><b>Nome:</b> '+esc(p.nome||'Não informado')+'<br><b>Nascimento:</b> '+esc(p.nasc||'Não informado')+'<br><b>Alergias:</b> '+esc(p.alerg||'Não informado')+'<br><b>Condições:</b> '+esc(p.cond||'Não informado')+'<br><b>Medicamentos registrados:</b> '+esc(m.map(x=>x.nome+(x.dose?' — '+x.dose:'')).join('; ')||'Não informado')+'<br><b>Contato:</b> '+esc(p.emerg||'Não informado')+' — '+esc(p.tel||'')+'<br><b>Informações:</b> '+esc(p.info||'Não informado')+'</div>';openReport('Cartão de emergência',body)}
-function copiarCartaoEmergencia(){const p=get(K.p)[0]||{},m=get(K.m);const text='CARTÃO DE EMERGÊNCIA\nNome: '+(p.nome||'Não informado')+'\nNascimento: '+(p.nasc||'Não informado')+'\nAlergias: '+(p.alerg||'Não informado')+'\nCondições: '+(p.cond||'Não informado')+'\nMedicamentos: '+(m.map(x=>x.nome+(x.dose?' — '+x.dose:'')).join('; ')||'Não informado')+'\nContato: '+(p.emerg||'Não informado')+' — '+(p.tel||'');if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('✅ Cartão copiado.'));else copiarTextoFallback(text)}
+function abrirCartaoEmergencia(){const p=get(K.p)[0]||{},m=get(K.m);const body='<div class="box"><h2>🚨 Informações de emergência</h2><b>Nome:</b> '+esc(p.nome||'Não informado')+'<br><b>Nascimento:</b> '+esc(p.nasc?formatDateBR(p.nasc):'Não informado')+'<br><b>Alergias:</b> '+esc(p.alerg||'Não informado')+'<br><b>Condições:</b> '+esc(p.cond||'Não informado')+'<br><b>Medicamentos registrados:</b> '+esc(m.map(x=>x.nome+(x.dose?' — '+x.dose:'')).join('; ')||'Não informado')+'<br><b>Contato:</b> '+esc(p.emerg||'Não informado')+' — '+esc(p.tel||'')+'<br><b>Informações:</b> '+esc(p.info||'Não informado')+'</div>';openReport('Cartão de emergência',body)}
+function copiarCartaoEmergencia(){const p=get(K.p)[0]||{},m=get(K.m);const text='CARTÃO DE EMERGÊNCIA\nNome: '+(p.nome||'Não informado')+'\nNascimento: '+(p.nasc?formatDateBR(p.nasc):'Não informado')+'\nAlergias: '+(p.alerg||'Não informado')+'\nCondições: '+(p.cond||'Não informado')+'\nMedicamentos: '+(m.map(x=>x.nome+(x.dose?' — '+x.dose:'')).join('; ')||'Não informado')+'\nContato: '+(p.emerg||'Não informado')+' — '+(p.tel||'');if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('✅ Cartão copiado.'));else copiarTextoFallback(text)}
 
 function normalizarNumeroMedida(v){const n=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(n)&&n>0?n:null}
 function atualizarPainelMedidasInteligentes(){
@@ -993,14 +993,14 @@ function renderAcompanhamento(){
  const v=get(K.v),r=get(K.r),vax=get(K.vax),fam=get(K.fam),docs=get(K.doc),p=get(K.p)[0]||{};
  if($('vList'))list('vList',v,x=>'<div class="item"><b>❤️ '+fmt(x.data)+'</b><p>Peso: '+esc(x.peso||'—')+' · Pressão: '+esc(x.pressao||'—')+' · FC: '+esc(x.fc||'—')+' · Temp: '+esc(x.temp||'—')+' · Glicemia: '+esc(x.glic||'—')+' · Sat.: '+esc(x.sat||'—')+'<br>'+esc(x.obs||'')+'</p></div>');
  if($('rList'))list('rList',r,x=>'<div class="item"><div class="itemtop"><b>🔔 '+esc(x.nome)+'</b><span class="tag">'+esc(x.tipo)+'</span></div><p>'+fmt(x.data)+'</p><button class="btn red small" onclick="removerLembrete(\''+x.id+'\')">Excluir</button></div>');
- if($('vaxList'))list('vaxList',vax,x=>'<div class="item"><b>💉 '+esc(x.nome)+'</b><p>'+(x.data||'Data não informada')+' · '+esc(x.obs||'')+'</p></div>');
+ if($('vaxList'))list('vaxList',vax,x=>'<div class="item"><b>💉 '+esc(x.nome)+'</b><p>'+(x.data?formatDateBR(x.data):'Data não informada')+' · '+esc(x.obs||'')+'</p></div>');
  if($('famList'))list('famList',fam,x=>'<div class="item"><b>🧬 '+esc(x.parente)+'</b><p>'+esc(x.info)+'</p></div>');
- if($('docList'))list('docList',docs,x=>'<div class="item"><b>📎 '+esc(x.nome)+'</b><p>'+esc(x.tipo)+' · '+esc(x.tamanho||'')+' · '+esc(x.data||'')+'</p></div>');
+ if($('docList'))list('docList',docs,x=>'<div class="item"><b>📎 '+esc(x.nome)+'</b><p>'+esc(x.tipo)+' · '+esc(x.tamanho||'')+' · '+esc(x.data?formatDateBR(x.data):'')+'</p></div>');
  const consultas=get(K.c).filter(x=>x.ret&&x.ret>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.ret.localeCompare(b.ret));
  if($('agendaList'))$('agendaList').innerHTML=consultas.length?consultas.map(x=>'<div class="item"><div class="itemtop"><b>👨‍⚕️ '+esc(x.esp)+'</b><span class="tag">'+esc(x.ret)+'</span></div><p>'+esc(x.med||'Médico não informado')+' · '+esc(x.mot||'')+'</p></div>').join(''):'<div class="empty">Nenhuma consulta futura com data de retorno registrada.</div>';
  if($('vChart')){
    const dados=v.filter(x=>x.peso!==''&&x.peso!=null).slice(-10);
-   $('vChart').innerHTML=dados.length?dados.map(x=>'<div class="bar" style="height:'+Math.max(8,Math.min(100,Number(x.peso)))+'%"><span>'+esc(x.peso)+'</span><small>'+String(x.data).slice(0,10)+'</small></div>').join(''):'<div class="muted" style="margin:auto">Registre peso para visualizar a evolução.</div>';
+   $('vChart').innerHTML=dados.length?dados.map(x=>'<div class="bar" style="height:'+Math.max(8,Math.min(100,Number(x.peso)))+'%"><span>'+esc(x.peso)+'</span><small>'+formatDateBR(x.data)+'</small></div>').join(''):'<div class="muted" style="margin:auto">Registre peso para visualizar a evolução.</div>';
  }
  if($('emergencyCard'))$('emergencyCard').innerHTML='<b>'+esc(p.nome||'Nome não informado')+'</b><br>⚠️ Alergias: '+esc(p.alerg||'Não informado')+'<br>🩺 Condições: '+esc(p.cond||'Não informado')+'<br>💊 Medicamentos: '+esc(vitalMeds())+'<br>📞 Emergência: '+esc(p.emerg||'Não informado')+' '+esc(p.tel||'');
 }
@@ -1010,7 +1010,7 @@ function salvarDocumento(){const f=$('docFile')?.files?.[0];if(!f)return alert('
 function verificarLembretes(){const now=Date.now();const a=get(K.r);a.forEach(x=>{if(x.alertado)return;const t=new Date(x.data).getTime();if(t&&t<=now+30000&&t>=now-60000){x.alertado=true;set(K.r,a);if('Notification' in window&&Notification.permission==='granted')new Notification('🩺 Minha Saúde IA',{body:x.nome});else alert('🔔 Lembrete: '+x.nome)}})}
 async function pedirNotificacao(){if('Notification' in window){try{await Notification.requestPermission();alert(Notification.permission==='granted'?'🔔 Notificações ativadas.':'Notificações não ativadas.')}catch(e){}}}
 function compartilharResumo(){const text=healthText();if(navigator.share){navigator.share({title:'Minha Saúde IA — Resumo',text:text}).catch(()=>{})}else copiarParaIA()}
-function resumoInteligente(){const p=get(K.p)[0]||{},d=get(K.d),c=get(K.c),m=get(K.m),e=get(K.e),v=get(K.v);const txt='RESUMO INTELIGENTE\nNome: '+(p.nome||'Não informado')+'\nRegistros: '+d.length+' sintomas, '+c.length+' consultas, '+m.length+' medicamentos, '+e.length+' exames, '+v.length+' sinais vitais.\nCondições: '+(p.cond||'Não informado')+'\nAlergias: '+(p.alerg||'Não informado')+'\nÚltimos sintomas: '+d.slice(-5).map(x=>x.data+' — '+x.local+' — '+x.int+'/10').join(' | ')+'\nÚltimos exames: '+e.slice(-5).map(x=>x.data+' — '+x.nome).join(' | ')+'\n\nEste resumo é baseado apenas nos registros locais e não é diagnóstico.';const box=$('resumoIA');if(box)box.textContent=txt}
+function resumoInteligente(){const p=get(K.p)[0]||{},d=get(K.d),c=get(K.c),m=get(K.m),e=get(K.e),v=get(K.v);const txt='RESUMO INTELIGENTE\nNome: '+(p.nome||'Não informado')+'\nRegistros: '+d.length+' sintomas, '+c.length+' consultas, '+m.length+' medicamentos, '+e.length+' exames, '+v.length+' sinais vitais.\nCondições: '+(p.cond||'Não informado')+'\nAlergias: '+(p.alerg||'Não informado')+'\nÚltimos sintomas: '+d.slice(-5).map(x=>formatDateBR(x.data)+' — '+x.local+' — '+x.int+'/10').join(' | ')+'\nÚltimos exames: '+e.slice(-5).map(x=>formatDateBR(x.data)+' — '+x.nome).join(' | ')+'\n\nEste resumo é baseado apenas nos registros locais e não é diagnóstico.';const box=$('resumoIA');if(box)box.textContent=txt}
 
 function prepararContextoIA(){
  const p=get(K.p)[0]||{},d=get(K.d),c=get(K.c),m=get(K.m),e=get(K.e);
@@ -1021,7 +1021,7 @@ function prepararContextoIA(){
  '',
  '[PERFIL]',
  'Nome: '+(p.nome||'Não informado'),
- 'Data de nascimento: '+(p.nasc||'Não informado'),
+ 'Data de nascimento: '+(p.nasc?formatDateBR(p.nasc):'Não informado'),
  'Idade: '+(p.idade||'Não informado'),
  'Peso: '+(p.peso||'Não informado'),
  'Altura: '+(p.altura||'Não informado'),
@@ -1032,7 +1032,7 @@ function prepararContextoIA(){
  'Informações importantes: '+(p.info||'Não informado'),
  '',
  '[REGISTROS RECENTES]',
- ...(recent.length?recent.map(x=>x.data+' — '+x.tipo+': '+x.texto):['Nenhum registro recente.']),
+ ...(recent.length?recent.map(x=>formatDateBR(x.data)+' — '+x.tipo+': '+x.texto):['Nenhum registro recente.']),
  '',
  '[MEDICAMENTOS REGISTRADOS]',
  ...(m.length?m.slice(-15).map(x=>x.nome+' — '+(x.dose||'dose não informada')+' — '+(x.freq||'frequência não informada')):['Nenhum registrado.']),
@@ -1107,22 +1107,22 @@ function renderNovosModulos(){
  atualizarPainelAnticoncepcional();
  renderCicloMenstrual();
  const rev=(k,fn)=>{const a=get(k);return a.length?a.slice().reverse().map(fn).join(''):'<div class="empty">Nenhum registro ainda.</div>'};
- if($('nutriList'))$('nutriList').innerHTML=rev(K.nutri,x=>'<div class="item"><b>🍎 '+esc(x.data)+'</b><p>'+esc(x.texto)+(x.foto?' 📸 Foto anexada':'')+'</p></div>');
+ if($('nutriList'))$('nutriList').innerHTML=rev(K.nutri,x=>'<div class="item"><b>🍎 '+esc(formatDateBR(x.data))+'</b><p>'+esc(x.texto)+(x.foto?' 📸 Foto anexada':'')+'</p></div>');
  if($('suplList'))$('suplList').innerHTML=rev(K.suplReg,x=>'<div class="item"><b>💊 '+esc(x.nome)+'</b><p>'+esc(x.dose||'')+(x.hora?' · '+x.hora:'')+' · estoque: '+(x.estoque??'—')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
- if($('foodList'))$('foodList').innerHTML=rev(K.food,x=>'<div class="item"><b>⚠️ '+esc(x.nome)+'</b><p>'+esc(x.reacao)+' · '+esc(x.data||'Sem data')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
- if($('aguaList'))$('aguaList').innerHTML=rev(K.agua,x=>'<div class="item"><b>💧 '+esc(x.data)+'</b><p>'+esc(x.qtd)+' ml'+(x.meta?' · meta '+esc(x.meta)+' ml':'')+'</p></div>');
+ if($('foodList'))$('foodList').innerHTML=rev(K.food,x=>'<div class="item"><b>⚠️ '+esc(x.nome)+'</b><p>'+esc(x.reacao)+' · '+esc(x.data?formatDateBR(x.data):'Sem data')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
+ if($('aguaList'))$('aguaList').innerHTML=rev(K.agua,x=>'<div class="item"><b>💧 '+esc(formatDateBR(x.data))+'</b><p>'+esc(x.qtd)+' ml'+(x.meta?' · meta '+esc(x.meta)+' ml':'')+'</p></div>');
  const ag=get(K.agua),today=hojeLocal(),sum=ag.filter(x=>x.data===today).reduce((n,x)=>n+(+x.qtd||0),0),meta=ag.find(x=>x.data===today)?.meta||'';
  if($('aguaResumo'))$('aguaResumo').textContent='Hoje: '+sum+' ml'+(meta?' de '+meta+' ml ('+Math.round(sum/+meta*100)+'%)':'');
  if($('sonoList'))$('sonoList').innerHTML=rev(K.sono,x=>{
  const detalhes=x.dormiu&&x.acordou
   ? '🌙 '+esc(x.dormiu)+' → ☀️ '+esc(x.acordou)+' · '+esc(x.horas||'—')+' h · 🚽 xixi: '+esc(x.xixi??0)+' · 😣 dor: '+esc(x.dor??0)
   : '⏱️ '+esc(x.horas||'—')+' h · qualidade '+esc(x.qual||'—')+'/10 · despertares '+esc(x.despert||'0');
- return '<div class="item"><b>😴 '+(x.habitual?'Rotina habitual':'Registro de sono')+'</b><p>'+detalhes+(x.habitual?' · 📅 Todos os dias':(x.data?' · 📅 '+esc(x.data):''))+(x.obs?' · 📝 '+esc(x.obs):'')+'</p></div>';
+ return '<div class="item"><b>😴 '+(x.habitual?'Rotina habitual':'Registro de sono')+'</b><p>'+detalhes+(x.habitual?' · 📅 Todos os dias':(x.data?' · 📅 '+esc(formatDateBR(x.data)):''))+(x.obs?' · 📝 '+esc(x.obs):'')+'</p></div>';
 });
  if($('bemList'))$('bemList').innerHTML=rev(K.bem,x=>'<div class="item"><b>🧠 '+esc(x.data?formatDateBR(x.data):'Data não informada')+'</b><p>Período avaliado: últimos 14 dias · Estresse: '+esc(x.estresse||'Não respondido')+' · Ansiedade: '+esc(x.ansiedade||'Não respondida')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
- if($('gatList'))$('gatList').innerHTML=rev(K.gat,x=>'<div class="item"><b>🎯 '+esc(x.gatilho)+'</b><p>'+esc(x.data)+' · sintoma: '+esc(x.sintoma||'—')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
+ if($('gatList'))$('gatList').innerHTML=rev(K.gat,x=>'<div class="item"><b>🎯 '+esc(x.gatilho)+'</b><p>'+esc(formatDateBR(x.data))+' · sintoma: '+esc(x.sintoma||'—')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
  if($('famListPage'))$('famListPage').innerHTML=rev(K.fam,x=>'<div class="item"><b>🧬 '+esc(x.parente)+'</b><p>'+esc(x.info||x.cond||'')+(x.idade?' · diagnóstico aos '+esc(x.idade)+' anos':'')+(x.obs?' · '+esc(x.obs):'')+'</p></div>');
- if($('lembListPage'))$('lembListPage').innerHTML=rev(K.r,x=>'<div class="item"><b>🔔 '+esc(x.nome)+'</b><p>'+esc(x.data||'')+' · '+esc(x.tipo||'')+'</p></div>');
+ if($('lembListPage'))$('lembListPage').innerHTML=rev(K.r,x=>'<div class="item"><b>🔔 '+esc(x.nome)+'</b><p>'+esc(x.data?formatDateBR(x.data):'')+' · '+esc(x.tipo||'')+'</p></div>');
  if($('medRotList'))$('medRotList').innerHTML=rev(K.medRot,x=>{const dia=hojeLocal(),tomou=get(K.medTaken).some(t=>t.medId===x.id&&String(t.data).slice(0,10)===dia),baixo=Number(x.estoque??0)<=Number(x.min??0);return '<div class="item"><div class="itemtop"><b>💊 '+esc(x.nome)+'</b><span class="tag">'+(tomou?'✅ Hoje registrado':'⏳ Hoje pendente')+'</span></div><p>'+esc(x.dose||'')+' · '+esc(x.hora)+' · estoque: <b>'+Number(x.estoque??0)+'</b> dose(s)'+(baixo?' · ⚠️ Reposição necessária':'')+'</p>'+(baixo?'<div class="alert warn" style="margin:8px 0">📦 Estoque no limite definido. Planeje a reposição.</div>':'')+'<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn '+(tomou?'secondary':'green')+'" onclick="confirmarDose('+x.id+')">'+(tomou?'↩️ Desfazer confirmação':'✅ Confirmar dose')+'</button><button class="btn secondary" onclick="reporEstoqueRotina('+x.id+')">📦 Repor estoque</button></div></div>'});
  if($('medAdherenceSummary')){
  const meds=get(K.medRot),taken=get(K.medTaken),today=hojeLocal();
@@ -1131,7 +1131,7 @@ function renderNovosModulos(){
  const week=taken.filter(t=>new Date(t.data)>=last7).length;
  $('medAdherenceSummary').innerHTML='<div class="card stat"><span>💊 Rotinas</span><b>'+active+'</b></div><div class="card stat"><span>✅ Hoje</span><b>'+done+'/'+active+'</b></div><div class="card stat"><span>📅 Últimos 7 dias</span><b>'+week+'</b></div><div class="card stat"><span>📦 Estoque baixo</span><b>'+meds.filter(m=>+m.estoque<=+m.min).length+'</b></div>';
 }
-if($('lembAgenda')){const items=[...get(K.r).map(x=>({d:x.data,n:x.nome,t:x.tipo||'Lembrete'})),...get(K.medRot).map(x=>({d:hojeLocal()+'T'+x.hora,n:x.nome,t:'Medicamento'}))].filter(x=>x.d).sort((a,b)=>String(a.d).localeCompare(String(b.d))).slice(0,8);$('lembAgenda').innerHTML=items.length?items.map(x=>'<div class="item"><b>'+esc(x.n)+'</b><p>'+esc(x.d)+' · '+esc(x.t)+'</p></div>').join(''):'<div class="empty">Nenhum próximo cuidado.</div>'}
+if($('lembAgenda')){const items=[...get(K.r).map(x=>({d:x.data,n:x.nome,t:x.tipo||'Lembrete'})),...get(K.medRot).map(x=>({d:hojeLocal()+'T'+x.hora,n:x.nome,t:'Medicamento'}))].filter(x=>x.d).sort((a,b)=>String(a.d).localeCompare(String(b.d))).slice(0,8);$('lembAgenda').innerHTML=items.length?items.map(x=>'<div class="item"><b>'+esc(x.n)+'</b><p>'+esc(formatDateBR(x.d))+' · '+esc(x.t)+'</p></div>').join(''):'<div class="empty">Nenhum próximo cuidado.</div>'}
 }
 function arquivoDataURL(file,cb){if(!file){cb('');return}const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
 $('cicloForm')?.querySelector('button')?.addEventListener('click',e=>{
@@ -1400,5 +1400,5 @@ function init(){['dorForm','mForm','cForm','eForm','lembFormPage'].forEach(funct
 var p=byId('pForm'),pb=byId('salvarPerfilBtn');if(p&&pb&&!pb.dataset.msa791Guard){pb.dataset.msa791Guard='1';pb.addEventListener('click',function(e){if(!validateForm(p)){e.stopImmediatePropagation();return}if(pb.dataset.msaBusy==='1'){e.stopImmediatePropagation();return}pb.dataset.msaBusy='1';pb.disabled=true;setTimeout(function(){pb.dataset.msaBusy='0';pb.disabled=false},1200)},true)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-window.buscarSaude=function(q){var norm=s=>String(s??'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR');var query=norm(q).trim(),out=byId('globalSearchResults');if(!out)return;var sets=[['Sintomas',window.MSA_K?.d||'msa2_dores','local'],['Consultas',window.MSA_K?.c||'msa2_consultas','esp'],['Medicamentos',window.MSA_K?.m||'msa2_meds','nome'],['Exames',window.MSA_K?.e||'msa2_exames','nome'],['Lembretes',window.MSA_K?.r||'msa2_lembretes','nome']];var found=[];sets.forEach(([tipo,key,field])=>{var k=typeof key==='string'?key:key;var raw=window.MSAStorage?.get(k);if(!Array.isArray(raw))return;raw.forEach(x=>{var txt=norm(JSON.stringify(x));if(!query||txt.includes(query))found.push({tipo,field,text:x[field]||x.nome||x.local||tipo,data:x.data||x.inicio||'',detail:JSON.stringify(x)})})});if(!query){out.innerHTML='<div class="empty">Digite algo para pesquisar.</div>';return}out.innerHTML=found.length?found.slice(0,100).map(x=>'<div class="item"><b>'+x.tipo+': '+String(x.text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</b><p>'+String(x.data||'')+'</p></div>').join(''):'<div class="empty">Nenhum registro encontrado.</div>'};
+window.buscarSaude=function(q){var norm=s=>String(s??'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR');var query=norm(q).trim(),out=byId('globalSearchResults');if(!out)return;var sets=[['Sintomas',window.MSA_K?.d||'msa2_dores','local'],['Consultas',window.MSA_K?.c||'msa2_consultas','esp'],['Medicamentos',window.MSA_K?.m||'msa2_meds','nome'],['Exames',window.MSA_K?.e||'msa2_exames','nome'],['Lembretes',window.MSA_K?.r||'msa2_lembretes','nome']];var found=[];sets.forEach(([tipo,key,field])=>{var k=typeof key==='string'?key:key;var raw=window.MSAStorage?.get(k);if(!Array.isArray(raw))return;raw.forEach(x=>{var txt=norm(JSON.stringify(x));if(!query||txt.includes(query))found.push({tipo,field,text:x[field]||x.nome||x.local||tipo,data:x.data?formatDateBR(x.data):(x.inicio?formatDateBR(x.inicio):''),detail:JSON.stringify(x)})})});if(!query){out.innerHTML='<div class="empty">Digite algo para pesquisar.</div>';return}out.innerHTML=found.length?found.slice(0,100).map(x=>'<div class="item"><b>'+x.tipo+': '+String(x.text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</b><p>'+String(x.data||'')+'</p></div>').join(''):'<div class="empty">Nenhum registro encontrado.</div>'};
 })();
