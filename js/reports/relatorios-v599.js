@@ -1,5 +1,6 @@
 /* Minha Saúde IA — Relatórios V5.99 */
 'use strict';
+const reportDateBR=v=>{if(!v)return '—';const s=String(v).slice(0,10),p=s.split('-');return p.length===3&&p[0].length===4?p[2]+'/'+p[1]+'/'+p[0]:String(v)};
 /* V4.4: auto-update and force-refresh */
 function forcarAtualizacao(){
  const u=new URL(window.location.href);const clean=u.origin+u.pathname+u.search; if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>caches&&caches.keys?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):null).finally(()=>window.location.replace(clean));}else window.location.replace(clean);
@@ -72,7 +73,7 @@ function openReport(title,body){
  '.box b{font-weight:900;color:#172033}'+
  'table{border-collapse:collapse;width:100%;margin:12px 0 18px}th,td{border:1px solid #dbe2ea;padding:9px;text-align:left;font-size:13px;vertical-align:top}th{background:#eff6ff;font-weight:900;color:#1e3a8a}tr:nth-child(even) td{background:#fafcff}'+
  '.foot{color:#64748b;font-size:11px;margin-top:34px;padding-top:12px;border-top:1px solid #e2e8f0}'+
- '@media print{body{margin:0;max-width:none;padding:8mm 7mm}h1{font-size:27px}h2{font-size:19px;margin-top:20px;break-after:avoid}.box{break-inside:avoid}li,table{break-inside:auto}button{display:none!important}}'+
+ '@media print{body{margin:0;max-width:none;padding:8mm 7mm}h1{font-size:27px}h2{font-size:19px;margin-top:20px;break-after:avoid}.box{break-inside:avoid}li,table{break-inside:auto}tr,li,.box,h2{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}tfoot{display:table-footer-group}button,nav,header,.no-print{display:none!important}body,*{color:#000!important;box-shadow:none!important}body{background:#fff!important}table{border-collapse:collapse}th,td{border:1px solid #777!important}}'+
  '@media(max-width:700px){body{margin:16px auto;padding:0 10px}h1{font-size:24px}h2{font-size:19px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}th,td{font-size:12px;padding:8px}.box{padding:12px}}'+
  '</style></head><body><h1>🩺 '+safeTitle+'</h1>'+safeBody+
   '<div class="foot">Gerado pelo Minha Saúde IA. Este documento organiza informações registradas pelo usuário e não constitui diagnóstico, prescrição ou laudo médico.</div></body></html>');
@@ -82,26 +83,26 @@ function openReport(title,body){
 function relatorioCompleto(){
  const {start,end,d,c,m,e}=rangeData(),p=get(K.p)[0]||{};
  openReport('Relatório completo',`
- <div class="box"><b>Período:</b> ${start} a ${end}<br><b>Nome:</b> ${esc(p.nome||'Não informado')}<br><b>Alergias:</b> ${esc(p.alerg||'Não informado')}<br><b>Condições:</b> ${esc(p.cond||'Não informado')}</div>
+ <div class="box"><b>Período:</b> ${reportDateBR(start)} a ${reportDateBR(end)}<br><b>Nome:</b> ${esc(p.nome||'Não informado')}<br><b>Alergias:</b> ${esc(p.alerg||'Não informado')}<br><b>Condições:</b> ${esc(p.cond||'Não informado')}</div>
  <h2>📋 Resumo</h2><p>${d.length} sintomas · ${c.length} consultas · ${m.length} medicamentos · ${e.length} exames</p>
- <h2>😣 Sintomas</h2>${d.length?'<ul>'+d.map(x=>`<li>${x.data} — <b>${esc(x.local)}</b> — ${x.int}/10 — ${esc(x.tipo)}. ${esc(x.sint||'')}</li>`).join('')+'</ul>':'<p>Nenhum registro.</p>'}
- <h2>👨‍⚕️ Consultas</h2>${c.length?'<ul>'+c.map(x=>`<li>${x.data} — ${esc(x.esp)} — ${esc(x.med||'')}. ${esc(x.obs||'')}</li>`).join('')+'</ul>':'<p>Nenhuma.</p>'}
- <h2>💊 Medicamentos</h2>${m.length?'<ul>'+m.map(x=>`<li>${esc(x.nome)} — ${esc(x.dose||'')} — ${esc(x.freq||'')} — ${x.inicio||'—'} até ${x.fim||'—'}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}
- <h2>🧪 Exames</h2>${e.length?'<ul>'+e.map(x=>`<li>${x.data} — <b>${esc(x.nome)}</b>: ${esc(x.res||'')}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}`);
+ <h2>😣 Sintomas</h2>${d.length?'<ul>'+d.map(x=>`<li>${reportDateBR(x.data)} — <b>${esc(x.local)}</b> — ${x.int}/10 — ${esc(x.tipo)}. ${esc(x.sint||'')}</li>`).join('')+'</ul>':'<p>Nenhum registro.</p>'}
+ <h2>👨‍⚕️ Consultas</h2>${c.length?'<ul>'+c.map(x=>`<li>${reportDateBR(x.data)} — ${esc(x.esp)} — ${esc(x.med||'')}. ${esc(x.obs||'')}</li>`).join('')+'</ul>':'<p>Nenhuma.</p>'}
+ <h2>💊 Medicamentos</h2>${m.length?'<ul>'+m.map(x=>`<li>${esc(x.nome)} — ${esc(x.dose||'')} — ${esc(x.freq||'')} — ${x.inicio?reportDateBR(x.inicio):'—'} até ${x.fim?reportDateBR(x.fim):'—'}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}
+ <h2>🧪 Exames</h2>${e.length?'<ul>'+e.map(x=>`<li>${reportDateBR(x.data)} — <b>${esc(x.nome)}</b>: ${esc(x.res||'')}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}`);
 }
 function relatorioMedico(){
  const {start,end,d,c,m,e}=rangeData(),p=get(K.p)[0]||{};
  openReport('Resumo para consulta médica',`
- <div class="box"><b>Período:</b> ${start} a ${end}<br><b>Paciente:</b> ${esc(p.nome||'Não informado')}<br><b>Alergias:</b> ${esc(p.alerg||'Não informado')}<br><b>Condições já informadas:</b> ${esc(p.cond||'Não informado')}</div>
- <h2>🩺 Queixas e evolução</h2>${d.length?'<ul>'+d.map(x=>`<li>${x.data}: ${esc(x.local)}, intensidade ${x.int}/10, ${esc(x.tipo)}. Sintomas: ${esc(x.sint||'—')}. Gatilhos: ${esc(x.gatilho||'—')}</li>`).join('')+'</ul>':'<p>Nenhum sintoma registrado no período.</p>'}
+ <div class="box"><b>Período:</b> ${reportDateBR(start)} a ${reportDateBR(end)}<br><b>Paciente:</b> ${esc(p.nome||'Não informado')}<br><b>Alergias:</b> ${esc(p.alerg||'Não informado')}<br><b>Condições já informadas:</b> ${esc(p.cond||'Não informado')}</div>
+ <h2>🩺 Queixas e evolução</h2>${d.length?'<ul>'+d.map(x=>`<li>${reportDateBR(x.data)}: ${esc(x.local)}, intensidade ${x.int}/10, ${esc(x.tipo)}. Sintomas: ${esc(x.sint||'—')}. Gatilhos: ${esc(x.gatilho||'—')}</li>`).join('')+'</ul>':'<p>Nenhum sintoma registrado no período.</p>'}
  <h2>💊 Medicamentos registrados</h2>${m.length?'<ul>'+m.map(x=>`<li>${esc(x.nome)} — ${esc(x.dose||'')} — ${esc(x.freq||'')}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}
- <h2>🧪 Exames</h2>${e.length?'<ul>'+e.map(x=>`<li>${x.data}: ${esc(x.nome)} — ${esc(x.res||'')}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}
+ <h2>🧪 Exames</h2>${e.length?'<ul>'+e.map(x=>`<li>${reportDateBR(x.data)}: ${esc(x.nome)} — ${esc(x.res||'')}</li>`).join('')+'</ul>':'<p>Nenhum.</p>'}
  <h2>💬 Perguntas para discutir</h2><ol><li>O que pode explicar a evolução dos sintomas registrados?</li><li>Há algum exame ou acompanhamento que deva ser considerado?</li><li>Quais sinais indicariam necessidade de retorno antes do previsto?</li></ol>`);
 }
-function relatorioSintomas(){let {start,end,d}=rangeData();openReport('Relatório de sintomas',`<p><b>Período:</b> ${start} a ${end}</p><table><tr><th>Data</th><th>Local</th><th>Intensidade</th><th>Tipo</th><th>Sintomas</th></tr>${d.map(x=>`<tr><td>${x.data}</td><td>${esc(x.local)}</td><td>${x.int}/10</td><td>${esc(x.tipo)}</td><td>${esc(x.sint||'')}</td></tr>`).join('')}</table>`) }
-function relatorioMeds(){let {start,end,m}=rangeData();openReport('Relatório de medicamentos',`<p><b>Período:</b> ${start} a ${end}</p><table><tr><th>Nome</th><th>Dose</th><th>Frequência</th><th>Início</th><th>Fim</th></tr>${m.map(x=>`<tr><td>${esc(x.nome)}</td><td>${esc(x.dose||'')}</td><td>${esc(x.freq||'')}</td><td>${x.inicio||''}</td><td>${x.fim||''}</td></tr>`).join('')}</table>`) }
-function relatorioExames(){let {start,end,e}=rangeData();openReport('Relatório de exames',`<p><b>Período:</b> ${start} a ${end}</p><table><tr><th>Data</th><th>Exame</th><th>Resultado</th><th>Observações</th></tr>${e.map(x=>`<tr><td>${x.data}</td><td>${esc(x.nome)}</td><td>${esc(x.res||'')}</td><td>${esc(x.obs||'')}</td></tr>`).join('')}</table>`) }
-function relatorioConsultas(){let {start,end,c}=rangeData();openReport('Relatório de consultas',`<p><b>Período:</b> ${start} a ${end}</p><table><tr><th>Data</th><th>Especialidade</th><th>Médico</th><th>Motivo</th><th>Orientações</th></tr>${c.map(x=>`<tr><td>${x.data}</td><td>${esc(x.esp)}</td><td>${esc(x.med||'')}</td><td>${esc(x.mot||'')}</td><td>${esc(x.obs||'')}</td></tr>`).join('')}</table>`) }
+function relatorioSintomas(){let {start,end,d}=rangeData();openReport('Relatório de sintomas',`<p><b>Período:</b> ${reportDateBR(start)} a ${reportDateBR(end)}</p><table><tr><th>Data</th><th>Local</th><th>Intensidade</th><th>Tipo</th><th>Sintomas</th></tr>${d.map(x=>`<tr><td>${reportDateBR(x.data)}</td><td>${esc(x.local)}</td><td>${x.int}/10</td><td>${esc(x.tipo)}</td><td>${esc(x.sint||'')}</td></tr>`).join('')}</table>`) }
+function relatorioMeds(){let {start,end,m}=rangeData();openReport('Relatório de medicamentos',`<p><b>Período:</b> ${reportDateBR(start)} a ${reportDateBR(end)}</p><table><tr><th>Nome</th><th>Dose</th><th>Frequência</th><th>Início</th><th>Fim</th></tr>${m.map(x=>`<tr><td>${esc(x.nome)}</td><td>${esc(x.dose||'')}</td><td>${esc(x.freq||'')}</td><td>${x.inicio?reportDateBR(x.inicio):''}</td><td>${x.fim?reportDateBR(x.fim):''}</td></tr>`).join('')}</table>`) }
+function relatorioExames(){let {start,end,e}=rangeData();openReport('Relatório de exames',`<p><b>Período:</b> ${reportDateBR(start)} a ${reportDateBR(end)}</p><table><tr><th>Data</th><th>Exame</th><th>Resultado</th><th>Observações</th></tr>${e.map(x=>`<tr><td>${reportDateBR(x.data)}</td><td>${esc(x.nome)}</td><td>${esc(x.res||'')}</td><td>${esc(x.obs||'')}</td></tr>`).join('')}</table>`) }
+function relatorioConsultas(){let {start,end,c}=rangeData();openReport('Relatório de consultas',`<p><b>Período:</b> ${reportDateBR(start)} a ${reportDateBR(end)}</p><table><tr><th>Data</th><th>Especialidade</th><th>Médico</th><th>Motivo</th><th>Orientações</th></tr>${c.map(x=>`<tr><td>${reportDateBR(x.data)}</td><td>${esc(x.esp)}</td><td>${esc(x.med||'')}</td><td>${esc(x.mot||'')}</td><td>${esc(x.obs||'')}</td></tr>`).join('')}</table>`) }
 function updateReportSummary(){
  if(!$('rResumo'))return;
  const {start,end,d,c,m,e}=rangeData();
