@@ -115,19 +115,34 @@ function updateReportSummary(){
 function baixarBackup(){
  const data={version:4,createdAt:new Date().toISOString(),dores:get(K.d),consultas:get(K.c),medicamentos:get(K.m),exames:get(K.e),perfil:get(K.p),medidasCorporais:get(K.medidas)};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='minha-saude-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='minha-saude-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ try{window.msaStorage.setItem('msa2_backup_last_export_at',new Date().toISOString());if(window.msaAtualizarLembreteBackup)window.msaAtualizarLembreteBackup();window.dispatchEvent(new CustomEvent('msa:backup-exportado'))}catch(e){console.warn('[Minha Saúde IA] não foi possível registrar a data do backup',e)}
 }
 function restaurarBackup(ev){
- const f=ev.target.files[0];if(!f)return;
+ const f=ev&&ev.target&&ev.target.files&&ev.target.files[0];if(!f)return;
  const reader=new FileReader();
- reader.onload=()=>{try{
-  const x=JSON.parse(reader.result);
-  if(!x||!Array.isArray(x.dores)||!Array.isArray(x.consultas)||!Array.isArray(x.medicamentos)||!Array.isArray(x.exames))throw new Error();
-  if(!confirm('Restaurar este backup substituirá os dados atuais. Você fez um backup atual antes de continuar?'))return;
-  set(K.d,x.dores);set(K.c,x.consultas);set(K.m,x.medicamentos);set(K.e,x.exames);set(K.p,Array.isArray(x.perfil)?x.perfil:[]);if(Array.isArray(x.medidasCorporais))set(K.medidas,x.medidasCorporais);
-  render();alert('Backup restaurado com sucesso!');
- }catch(e){alert('Arquivo inválido ou incompatível.');}};
- reader.readAsText(f);ev.target.value='';
+ reader.onload=()=>{
+  let x;
+  try{x=JSON.parse(reader.result)}catch(e){alert('❌ Arquivo inválido: não é um JSON válido. Seus dados atuais não foram alterados.');return}
+  const versao=Number(x&&x.version);
+  const listas=['dores','consultas','medicamentos','exames'];
+  const valido=x&&typeof x==='object'&&!Array.isArray(x)&&versao===4&&listas.every(k=>Array.isArray(x[k]))&&(x.perfil===undefined||Array.isArray(x.perfil))&&(x.medidasCorporais===undefined||Array.isArray(x.medidasCorporais));
+  if(!valido){alert('❌ Backup incompatível ou incompleto. Esperado formato versão 4 com listas válidas de sintomas, consultas, medicamentos e exames. Nada foi substituído.');return}
+  const contagem=listas.map(k=>k+': '+x[k].length).concat(['perfil: '+(x.perfil||[]).length,'medidas corporais: '+(x.medidasCorporais||[]).length]);
+  if(!confirm('🔎 PRÉVIA DO BACKUP\n\n'+contagem.join('\n')+'\n\nTotal de registros: '+listas.reduce((n,k)=>n+x[k].length,0)+(x.perfil||[]).length+(x.medidasCorporais||[]).length+'\n\nA restauração SUBSTITUI os dados dessas categorias neste perfil. Faça backup atual antes. Deseja continuar?'))return;
+  const chaves=[K.d,K.c,K.m,K.e,K.p,K.medidas],novos=[x.dores,x.consultas,x.medicamentos,x.exames,x.perfil||[],x.medidasCorporais||[]];
+  const anteriores=chaves.map(k=>window.MSAStorage.get(k));
+  try{
+   chaves.forEach((k,i)=>{if(window.MSAStorage.set(k,novos[i])===false)throw new Error('Falha ao gravar '+k)});
+   render();alert('✅ Backup restaurado. Foram importados: '+contagem.join('; ')+'.');
+  }catch(e){
+   console.error('[Minha Saúde IA] restauração interrompida',e);
+   chaves.forEach((k,i)=>{try{window.MSAStorage.set(k,anteriores[i])}catch(rollback){console.error('[Minha Saúde IA] falha ao reverter',k,rollback)}});
+   alert('❌ Não foi possível concluir a restauração. Os dados anteriores foram mantidos sempre que o navegador permitiu. Faça backup/exporte agora e confira o espaço disponível.');
+  }
+ };
+ reader.onerror=()=>alert('❌ Não foi possível ler o arquivo. Seus dados atuais não foram alterados.');
+ reader.readAsText(f);
 }
 function csv(type){
  const maps={
