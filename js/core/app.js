@@ -1246,7 +1246,7 @@ function checarAnticoncepcional(){
  if(hora!==hm||get(K.anticoncepcional).some(x=>x.data===dia))return;
  const chave='msa2_anticoncepcional_alerta_'+dia+'_'+hm;
  if(window.msaStorage.getItem(chave))return;
- window.msaStorage.setItem(chave,'1');
+ try{window.msaStorage.setItem(chave,'1')}catch(e){console.warn('Não foi possível marcar alerta anticoncepcional',e)}
  if('Notification'in window&&Notification.permission==='granted')new Notification('💊 Hora do anticoncepcional',{body:(p.anticoncepcionalNome||'Anticoncepcional')+' — horário programado.'});
  else alert('💊 Hora do anticoncepcional: '+(p.anticoncepcionalNome||'Anticoncepcional')+' — horário programado.');
 }
