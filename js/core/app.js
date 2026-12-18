@@ -2,18 +2,18 @@
 
 const K=window.MSA_K||window.K;
 const get=k=>window.MSAStorage.get(k);
-const set=(k,v)=>window.MSAStorage.set(k,v);
+const set=(k,v)=>{const ok=window.MSAStorage.set(k,v);if(ok===false)throw new Error('Não consegui salvar neste aparelho — faça backup/exporte agora.');return true};
 function gravarOuAvisar(k,v){
  try{
   const ok=set(k,v);
   if(ok===false){
-   alert('⚠️ Não foi possível confirmar o salvamento. Nenhuma confirmação será exibida.');
+   alert('⚠️ Não consegui salvar neste aparelho — faça backup/exporte agora. O conteúdo digitado foi mantido na tela.');
    return false;
   }
   return true;
  }catch(e){
   console.error('[Minha Saúde IA] falha ao salvar:',e);
-  alert('⚠️ Não foi possível salvar este registro. Seus dados anteriores foram preservados quando possível.');
+  alert('⚠️ Não consegui salvar neste aparelho — faça backup/exporte agora. O conteúdo digitado foi mantido na tela.');
   return false;
  }
 }
@@ -452,7 +452,7 @@ function abrirPrivacidadeAjuda(tipo){
 function mostrarBoasVindasSeNecessario(){
  if(window.msaStorage.getItem('msa2_onboarding_v1'))return;
  const p=get(K.p)[0]||{};
- if(p.nome||get(K.d).length||get(K.m).length||get(K.c).length||get(K.e).length){window.msaStorage.setItem('msa2_onboarding_v1','1');return}
+ if(p.nome||get(K.d).length||get(K.m).length||get(K.c).length||get(K.e).length){try{window.msaStorage.setItem('msa2_onboarding_v1','1')}catch(e){console.warn('Não foi possível salvar estado de boas-vindas',e)}return}
  let old=document.getElementById('msaWelcomeModal');if(old)old.remove();
  const modal=document.createElement('div');
  modal.id='msaWelcomeModal';
@@ -475,7 +475,7 @@ function mostrarBoasVindasSeNecessario(){
   '<div class="msa-welcome-privacy"><span aria-hidden="true">🔒</span><span><strong>Privacidade em primeiro lugar</strong><small>Os registros ficam neste navegador. Ao usar serviços externos de IA, revise quais informações serão compartilhadas. Faça backups regularmente.</small></span></div>'+
  '</div>';
  document.body.appendChild(modal);
- const finish=()=>{window.msaStorage.setItem('msa2_onboarding_v1','1');modal.remove()};
+ const finish=()=>{try{window.msaStorage.setItem('msa2_onboarding_v1','1')}catch(e){console.warn('Não foi possível salvar estado de boas-vindas',e)}modal.remove()};
  modal.querySelector('#msaStartQuick').onclick=()=>{finish();if(typeof window.msaAbrirComecoRapido==='function')window.msaAbrirComecoRapido();else if(typeof go==='function')go('perfil')};
  modal.querySelector('#msaStartIA').onclick=()=>{finish();if(typeof go==='function')go('importar')};
  modal.querySelector('#msaStartManual').onclick=()=>{finish();if(typeof go==='function')go('perfil')};
@@ -510,7 +510,7 @@ let all=[...d.map(x=>({date:x.data,type:'😣 Sintoma',text:textoSintomaTimeline
 $('tl').innerHTML=all.length?all.map(x=>`<div class="tl"><b>${x.type}</b> <span class="tag">${esc(fmt(x.date))}</span><p>${esc(x.text)}</p></div>`).join(''):'<div class="empty">Nenhum evento registrado.</div>';
 let last=all[0];$('ultimo').innerHTML=last?`<b>${last.type}</b><br>${esc(last.text)}<br><span class="muted">${formatDateBR(last.date)}</span>`:'Ainda não há registros.';
 let alert=findAlerts(d);$('alertaHome').className=alert?'danger':'safe';$('alertaHome').innerHTML=alert?alert:'Nenhum sinal de alerta automático encontrado nos registros.';
-let vals=d.slice(-10);$('chart').innerHTML=vals.length?vals.map(x=>`<div class="bar" style="height:${Math.max(8,x.int*10)}%"><span>${x.int}</span><small>${String(x.local).slice(0,7)}</small></div>`).join(''):'<div class="muted" style="margin:auto">Registre sintomas para ver a evolução.</div>';
+let vals=d.slice(-10);$('chart').innerHTML=vals.length?vals.map(x=>`<div class="bar" style="height:${Math.max(8,x.int*10)}%"><span>${x.int}</span><small>${esc(String(x.local||'').slice(0,7))}</small></div>`).join(''):'<div class="muted" style="margin:auto">Registre sintomas para ver a evolução.</div>';
 if($('homeSummary')){
  const p=get(K.p)[0]||{}, all=[...d,...c,...m,...e].map(x=>x.data||x.inicio||x.fim).filter(Boolean).sort().reverse();
  const nome=p.nome||'Seu perfil ainda não foi preenchido';
@@ -905,7 +905,7 @@ function atualizarPainelMedidasInteligentes(){
 }
 function configurarLembreteMedidas(){
  const freq=$('medidasLembreteFreq'),status=$('medidasLembreteStatus'),btn=$('medidasLembreteSalvar');if(!freq||!status||!btn)return;
- let saved={};try{saved=JSON.parse(window.MSAStorage.raw('msa2_medidas_lembrete')||'{}')||{}}catch(e){}
+ let saved={};try{const raw=window.MSAStorage.raw('msa2_medidas_lembrete'),parsed=raw?JSON.parse(raw):{};if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))saved=parsed;else if(raw!==null){try{window.msaStorage.setItem('msa2_medidas_lembrete__corrompido_backup_'+Date.now(),raw)}catch(_){}}}catch(e){const raw=window.MSAStorage.raw('msa2_medidas_lembrete');if(raw!==null){try{window.msaStorage.setItem('msa2_medidas_lembrete__corrompido_backup_'+Date.now(),raw)}catch(_){}}}
  freq.value=String(saved.dias||0);
  function refresh(){
   if(!saved.dias){status.textContent='Lembrete desativado.';return}
@@ -1187,7 +1187,7 @@ function confirmarDose(id){
  renderNovosModulos();window.msaToast?.('✅ Dose confirmada e estoque atualizado.');
 }
 $('lembFormPage')?.addEventListener('submit',e=>{e.preventDefault();let a=get(K.r);a.push({nome:$('lembNomePage').value,data:$('lembDataPage').value,tipo:$('lembTipoPage').value});set(K.r,a);e.target.reset();renderNovosModulos();window.msaToast?.('🔔 Lembrete criado!')});
-function checarMedicamentosRotina(){const now=new Date(),hm=now.toTimeString().slice(0,5),date=hojeLocal();get(K.medRot).forEach(x=>{if(x.hora===hm){const chave='msa2_alerta_'+x.id+'_'+date+'_'+hm;if(!window.msaStorage.getItem(chave)){window.msaStorage.setItem(chave,'1');if('Notification'in window&&Notification.permission==='granted')new Notification('💊 Hora do medicamento',{body:x.nome+(x.dose?' — '+x.dose:'')});else alert('💊 Hora do medicamento: '+x.nome+(x.dose?' — '+x.dose:''))}}})}
+function checarMedicamentosRotina(){const now=new Date(),hm=now.toTimeString().slice(0,5),date=hojeLocal();get(K.medRot).forEach(x=>{if(x.hora===hm){const chave='msa2_alerta_'+x.id+'_'+date+'_'+hm;if(!window.msaStorage.getItem(chave)){try{window.msaStorage.setItem(chave,'1')}catch(e){console.warn('Não foi possível marcar alerta de medicamento',e)}if('Notification'in window&&Notification.permission==='granted')new Notification('💊 Hora do medicamento',{body:x.nome+(x.dose?' — '+x.dose:'')});else alert('💊 Hora do medicamento: '+x.nome+(x.dose?' — '+x.dose:''))}}})}
 setInterval(checarMedicamentosRotina,30000);
 setInterval(checarAnticoncepcional,30000);
 renderNovosModulos();
