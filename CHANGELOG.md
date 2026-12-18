@@ -1,4 +1,13 @@
-## V7.91 — Registro e lembretes
+## V7.92 — Visual e legibilidade
+- 🧭 Estados de aviso e resumo deixam de exibir carregamento eterno: há explicação imediata e atalhos diretos.
+- 🗂️ Listas principais vazias explicam o que falta e levam ao formulário correspondente.
+- 📅 Datas de registros e relatórios imprimíveis usam dd/mm/aaaa.
+- 📱 Melhorados contraste, hierarquia e quebra de conteúdo em telas estreitas, mantendo o fundo claro.
+- 🌙 Corrigido contraste de texto secundário de métricas no modo escuro; o tema não é ativado automaticamente.
+- 🖨️ Impressão com fundo branco, texto preto, ações ocultas e proteção contra quebra de linhas de tabela e itens.
+- 🔒 Registros, estrutura dos dados e chaves localStorage preservados.
+
+## V7.92 — Registro e lembretes
 - 🔔 Confirmações de sucesso nos registros principais e na dose passam a usar o toast acessível existente; perfil permanece na tela após salvar.
 - 📅 Validação de datas inválidas, nascimento futuro, retorno/lembrete no passado e período de medicamento invertido, com mensagem junto ao campo.
 - ⏰ Explicado o limite das notificações; lembretes vencidos continuam na central até conclusão.
