@@ -42,10 +42,13 @@ function backupLogicalKeys(){
  }catch(e){console.warn('[Minha Saúde IA] não foi possível enumerar todas as chaves do backup.',e)}
  return [...out].filter(k=>/^msa2_[a-z0-9_]+$/i.test(k)&&!backupExcluded(k)).sort();
 }
+function preservarCorrompido(k,raw){try{window.msaStorage.setItem(k+'__corrompido_backup_'+Date.now(),String(raw));return true}catch(e){console.warn('[Minha Saúde IA] não foi possível copiar chave corrompida',k,e);return false}}
+function tipoJSONValido(k,v){if(k===K.p)return Array.isArray(v)||(!!v&&typeof v==='object'&&!Array.isArray(v));if(k==='msa2_humor')return !!v&&typeof v==='object'&&!Array.isArray(v);return Array.isArray(v)||(!!v&&typeof v==='object'&&!Array.isArray(v))}
 function readRawJSON(k){
- const raw=window.msaStorage.getItem(k);
- if(raw===null)return null;
- try{return JSON.parse(raw)}catch(e){if(new Set([...Object.values(K),...BACKUP_EXTRA_KEYS]).has(k))throw new Error('O registro local "'+k+'" contém dados inválidos. Nenhum backup foi criado para evitar uma cópia incompleta.');console.warn('[Minha Saúde IA] chave fora do backup (não é JSON):',k);return null}
+ const raw=window.msaStorage.getItem(k);if(raw===null)return null;
+ let value;try{value=JSON.parse(raw)}catch(e){preservarCorrompido(k,raw);if(new Set([...Object.values(K),...BACKUP_EXTRA_KEYS]).has(k))throw new Error('O registro local "'+k+'" está corrompido. Uma cópia foi preservada quando possível; nenhum backup foi criado para evitar arquivo incompleto.');console.warn('[Minha Saúde IA] chave fora do backup (não é JSON):',k);return null}
+ if(!tipoJSONValido(k,value)){preservarCorrompido(k,raw);throw new Error('O registro local "'+k+'" tem formato inesperado. Uma cópia foi preservada quando possível; nenhum backup foi criado.')}
+ return value;
 }
 function downloadJSON(name,value){
  const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json;charset=utf-8'});
@@ -122,9 +125,9 @@ window.msaAlternarLembreteBackup=function(){
 };
 
 function parseStored(k){
- const raw=window.msaStorage.getItem(k);
- if(raw===null)return {raw:null,value:null};
- try{return {raw:raw,value:JSON.parse(raw)}}catch(e){return {raw:raw,value:null,invalid:true}}
+ const raw=window.msaStorage.getItem(k);if(raw===null)return {raw:null,value:null};
+ try{const value=JSON.parse(raw);if(!tipoJSONValido(k,value))throw new Error('Tipo de dado inesperado');return {raw:raw,value:value}}
+ catch(e){preservarCorrompido(k,raw);return {raw:raw,value:null,invalid:true}}
 }
 function mergeBackupValue(k,current,incoming){
  if(k===K.p){
@@ -154,10 +157,15 @@ window.restaurarBackup=async function(ev){
    /* V7.84: backups antigos (formato 4, só 6 grupos) continuam podendo ser restaurados */
    if(pkg&&!pkg.data&&Array.isArray(pkg.dores)&&Array.isArray(pkg.consultas)&&Array.isArray(pkg.medicamentos)&&Array.isArray(pkg.exames)){pkg={app:'Minha Saúde IA',formatVersion:'legado-'+(pkg.version||4),exportedAt:pkg.createdAt,data:{[K.d]:pkg.dores,[K.c]:pkg.consultas,[K.m]:pkg.medicamentos,[K.e]:pkg.exames,[K.p]:Array.isArray(pkg.perfil)?pkg.perfil:[],[K.medidas]:Array.isArray(pkg.medidasCorporais)?pkg.medidasCorporais:[]}}}
   if(!pkg||pkg.app!=='Minha Saúde IA'||!pkg.data||typeof pkg.data!=='object'||Array.isArray(pkg.data))throw new Error('Arquivo incompatível. Selecione um backup JSON do Minha Saúde IA.');
+  const legado=typeof pkg.formatVersion==='string'&&/^legado-\\d+$/.test(pkg.formatVersion);
+  if(!legado&&!['2.0','2.1'].includes(String(pkg.formatVersion||'')))throw new Error('Versão de backup não reconhecida. Nenhum dado foi alterado.');
   const entries=Object.entries(pkg.data);
   if(!entries.length)throw new Error('O backup está vazio.');
+  if(pkg.keyCount!==undefined&&Number(pkg.keyCount)!==entries.length)throw new Error('A contagem de grupos do arquivo não confere. Nenhum dado foi alterado.');
   const allowed=new Set(backupLogicalKeys());
-  const valid=entries.filter(([k,v])=>allowed.has(k)&&!backupExcluded(k)&&(Array.isArray(v)||(v&&typeof v==='object')));
+  const invalidRecognized=entries.filter(([k,v])=>allowed.has(k)&&!backupExcluded(k)&&!tipoJSONValido(k,v));
+  if(invalidRecognized.length)throw new Error('Há dados com tipo/formato inválido no backup ('+invalidRecognized.map(x=>x[0]).join(', ')+'). Nenhum dado foi alterado.');
+  const valid=entries.filter(([k,v])=>allowed.has(k)&&!backupExcluded(k)&&tipoJSONValido(k,v));
   if(!valid.length)throw new Error('Não encontrei registros reconhecidos neste backup. Nenhum dado foi alterado.');
   const prepared=[];
   let ignored=entries.length-valid.length;
