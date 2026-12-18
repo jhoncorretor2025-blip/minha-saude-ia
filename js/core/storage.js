@@ -84,7 +84,7 @@ function get(k){
  const physical=scopedKey(k);
  if(physical!==k){
   let raw=null;try{raw=window.msaStorage.getItem(physical)}catch(e){console.warn('[Minha Saúde IA] leitura de perfil protegida',physical,e);return k==='msa2_humor'?{}:[]}
-  if(raw!==null)return globalGet(physical);
+  if(raw!==null){if(k==='msa2_humor'){try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))return parsed}catch(e){}backupCorrompido(physical,raw);return {}}return globalGet(physical)}
   const id=selectedId(),seed=seedFamilySpace(id,k);
   if(seed!==undefined){globalSet(physical,seed);return seed}
   return [];
