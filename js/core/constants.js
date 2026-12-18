@@ -1,4 +1,4 @@
-/* Minha Saúde IA — constantes compartilhadas V7.11
+/* Minha Saúde IA — constantes compartilhadas V7.93
  * Fonte única dos nomes de armazenamento.
  */
 (function(){
