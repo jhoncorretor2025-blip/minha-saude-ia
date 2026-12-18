@@ -31,6 +31,8 @@ function salvarPerfilRobusto(e){
   const form=el('pForm');
   if(!form)return false;
 
+  const nasc=val('pNasc');
+  if(nasc){const d=new Date(nasc+'T00:00:00');const hoje=new Date();hoje.setHours(0,0,0,0);if(!Number.isFinite(d.getTime())||d>hoje){const campo=el('pNasc');if(window.msaFieldError)window.msaFieldError(campo,'A data de nascimento não pode estar no futuro.');else alert('A data de nascimento não pode estar no futuro.');if(campo)campo.focus();return false}}
   const sexo=val('pSexo');
   if(!sexo){
     alert('👤 Selecione Masculino, Feminino ou Outro para continuar.');
@@ -93,11 +95,7 @@ function salvarPerfilRobusto(e){
     if(typeof window.msaToast==='function')window.msaToast('✅ Dados salvos com sucesso!');
     else alert('✅ Dados salvos com sucesso!');
 
-    setTimeout(function(){
-      if(btn){btn.disabled=false;btn.textContent='💾 Salvar perfil'}
-      if(typeof window.go==='function')window.go('home');
-      window.scrollTo({top:0,behavior:'smooth'});
-    },900);
+    if(btn){btn.disabled=false;btn.textContent='💾 Salvar perfil'}
 
   }catch(err){
     console.error('[Minha Saúde IA] salvamento do perfil:',err);
