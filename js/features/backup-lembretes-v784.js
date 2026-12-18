@@ -1,4 +1,4 @@
-/* Minha Saúde IA — backup fora do navegador, lembretes no calendário e instalar o app (V7.84)
+/* Minha Saúde IA — backup fora do navegador, lembretes no calendário e instalar o app (V7.93)
  * 1 Backup: enviar o arquivo para Drive/WhatsApp/e-mail, lembrar a cada X dias, prévia detalhada antes de restaurar
  * 3 Lembretes: arquivo .ics (calendário do celular) com alarme — toca mesmo com o app fechado
  * + Instalar o app (Android/PC) ou instruções (iPhone)
