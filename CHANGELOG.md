@@ -1,3 +1,10 @@
+## V7.91 — Registro e lembretes
+- 🔔 Confirmações de sucesso nos registros principais e na dose passam a usar o toast acessível existente; perfil permanece na tela após salvar.
+- 📅 Validação de datas inválidas, nascimento futuro, retorno/lembrete no passado e período de medicamento invertido, com mensagem junto ao campo.
+- ⏰ Explicado o limite das notificações; lembretes vencidos continuam na central até conclusão.
+- 🛡️ Bloqueio temporário de envio duplicado, atualização das listas e limpeza apenas do formulário enviado.
+- 🔎 Busca global sem distinção de acentos.
+
 ## V7.90 — Mobile e acessibilidade
 - ♿ Textos de leitura e ajuda com mínimo legível de 12px e contraste secundário reforçado.
 - 📱 Melhorados alvos de toque, foco de teclado, redução de movimento e prevenção de rolagem horizontal em telas estreitas.
