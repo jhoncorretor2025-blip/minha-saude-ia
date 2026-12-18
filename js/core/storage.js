@@ -1,4 +1,4 @@
-/* Minha Saúde IA — armazenamento compartilhado e perfis isolados V6.78 */
+/* Minha Saúde IA — armazenamento compartilhado e perfis isolados V7.93 */
 (function(){
 'use strict';
 const K=window.MSA_K||window.K||{};
