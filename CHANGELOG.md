@@ -1,3 +1,10 @@
+## V7.90 — Mobile e acessibilidade
+- ♿ Textos de leitura e ajuda com mínimo legível de 12px e contraste secundário reforçado.
+- 📱 Melhorados alvos de toque, foco de teclado, redução de movimento e prevenção de rolagem horizontal em telas estreitas.
+- 🏷️ Adicionada descrição honesta sobre armazenamento local e limites do aplicativo.
+- ⌨️ Confirmadas associações de rótulos nos formulários principais e ajustados modos de entrada numérica/decimal.
+- 🔄 Versão, referências de arquivos e cache PWA sincronizados em V7.90; armazenamento e chaves locais preservados.
+
 ## V7.84 — Backup fora do navegador, lembretes no calendário e abertura mais rápida
 - 📤 **Enviar backup** direto para o Google Drive, WhatsApp ou e-mail pelo menu de compartilhar do celular (no computador o arquivo é salvo). Em Segurança e backup, novo cartão “Levar o backup para fora do navegador”.
 - 🔔 **Lembrete de backup a cada 3, 7, 15 ou 30 dias** (antes só havia o semanal) ou desligado, com a data do último backup.
