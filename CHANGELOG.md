@@ -1,4 +1,12 @@
-## V7.92 — Visual e legibilidade
+## V7.93 — Robustez de dados e localStorage
+- 💾 Gravações centrais agora detectam falha/cota, avisam em português e interrompem o fluxo antes de limpar o formulário ou confirmar sucesso.
+- 🧯 Leituras JSON inválidas ou com tipo inesperado são isoladas; quando possível, uma cópia da chave corrompida é preservada com sufixo de backup, sem apagar o original.
+- 🛡️ Reforçado escape HTML em listas, indicadores, resumos, busca e relatórios para impedir que texto digitado seja interpretado como marcação/código.
+- 📥 Restauração do backup versão 4 valida formato e tipos, mostra contagem por categoria e pede confirmação antes de substituir; falhas tentam reverter os dados anteriores.
+- 📅 Registro da data de exportação é atualizado ao gerar backup e a área de backup informa quando ainda não houve exportação.
+- 🔒 Chaves existentes e registros locais preservados; sem migração ou renomeação de chaves.
+
+## V7.93 — Visual e legibilidade
 - 🧭 Estados de aviso e resumo deixam de exibir carregamento eterno: há explicação imediata e atalhos diretos.
 - 🗂️ Listas principais vazias explicam o que falta e levam ao formulário correspondente.
 - 📅 Datas de registros e relatórios imprimíveis usam dd/mm/aaaa.
@@ -7,7 +15,7 @@
 - 🖨️ Impressão com fundo branco, texto preto, ações ocultas e proteção contra quebra de linhas de tabela e itens.
 - 🔒 Registros, estrutura dos dados e chaves localStorage preservados.
 
-## V7.92 — Registro e lembretes
+## V7.93 — Registro e lembretes
 - 🔔 Confirmações de sucesso nos registros principais e na dose passam a usar o toast acessível existente; perfil permanece na tela após salvar.
 - 📅 Validação de datas inválidas, nascimento futuro, retorno/lembrete no passado e período de medicamento invertido, com mensagem junto ao campo.
 - ⏰ Explicado o limite das notificações; lembretes vencidos continuam na central até conclusão.
