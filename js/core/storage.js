@@ -44,7 +44,7 @@ function globalSet(k,v){
   return true;
  }catch(e){falhaDeGravacao(k,e);return false}
 }
-function selectedId(){try{const v=parse(window.msaStorage.getItem(SELECTED));return typeof v==='string'?v:''}catch(e){console.warn('[Minha Saúde IA] perfil selecionado indisponível',e);return ''}}
+function selectedId(){try{const raw=window.msaStorage.getItem(SELECTED);let v=null;try{v=raw?JSON.parse(raw):null}catch(e){backupCorrompido(SELECTED,raw);return ''}if(raw!==null&&typeof v!=='string'){backupCorrompido(SELECTED,raw);return ''}return v||''}catch(e){console.warn('[Minha Saúde IA] perfil selecionado indisponível',e);return ''}}
 function scopedKey(k){const id=selectedId(),healthAlert=/^msa2_(?:alerta_|anticoncepcional_alerta_)/.test(k);return id&&(SCOPED.has(k)||healthAlert)?SPACE+'_'+encodeURIComponent(id)+'_'+k:k}
 function seedFamilySpace(id,k){
  const families=globalGet(FAMILIES),p=families.find(x=>String(x&&x.id)===String(id));
