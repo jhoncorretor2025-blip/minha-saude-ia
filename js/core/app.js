@@ -489,7 +489,7 @@ let d=get(K.d),c=get(K.c),m=get(K.m),e=get(K.e);
 const tlTodos=buildTimeline('todos');$('nD').textContent=tlTodos.filter(x=>x.type==='sintomas').length;$('nC').textContent=tlTodos.filter(x=>x.type==='consultas').length;$('nM').textContent=tlTodos.filter(x=>x.type==='medicamentos').length;$('nE').textContent=tlTodos.filter(x=>x.type==='exames').length;
 list('listD',d,x=>{const n=Number(x.int),invalid=!x.data||!x.local||!Number.isFinite(n)||n<1||n>10;return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>😣 ${esc(x.local||'Local não informado')}</b><span class="tag">${invalid?'⚠️ Revisar':n+'/10'}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'} · ${esc(x.tipo||'Tipo não informado')} · ${esc(x.freq||'Frequência não informada')}<br>${esc(x.sint||'Sem sintomas associados')}<br>${esc(x.gatilho||'')} ${esc(x.obs||'')}</p></div>`});
 list('listC',c,x=>{const invalid=!x.data||(!x.esp&&!x.med&&!x.mot);return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>👨‍⚕️ ${esc(x.esp||'Consulta')}</b><span class="tag">${invalid?'⚠️ Revisar':formatDateBR(x.data)}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'} · ${esc(x.med||'Médico não informado')} · ${esc(x.mot||'Motivo não informado')}<br><b>Perguntas:</b> ${esc(x.perg||'—')}<br><b>Orientações:</b> ${esc(x.obs||'—')}<br>${x.ret?'Retorno: '+formatDateBR(x.ret):''}</p></div>`});
-list('listM',m,x=>{const invalid=!x.nome;return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>💊 ${esc(x.nome||'Medicamento')}</b><span class="tag">${invalid?'⚠️ Revisar':esc(x.dose||'')}</span></div><p>${esc(x.freq||'Frequência não informada')} · ${x.inicio||'—'} até ${x.fim||'—'}<br>Prescrito por: ${esc(x.pres||'—')}<br>${esc(x.obs||'')}</p></div>`});
+list('listM',m,x=>{const invalid=!x.nome;return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>💊 ${esc(x.nome||'Medicamento')}</b><span class="tag">${invalid?'⚠️ Revisar':esc(x.dose||'')}</span></div><p>${esc(x.freq||'Frequência não informada')} · ${x.inicio?formatDateBR(x.inicio):'—'} até ${x.fim?formatDateBR(x.fim):'—'}<br>Prescrito por: ${esc(x.pres||'—')}<br>${esc(x.obs||'')}</p></div>`});
 list('listE',e,x=>{const invalid=!x.nome||!x.data||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x.data||''));const labels={agendado:'Agendado',realizado:'Realizado',aguardando_resultado:'Aguardando resultado',resultado_disponivel:'Resultado disponível'};const status=labels[x.status]||'Status não informado';return `<div class="item ${invalid?'timeline-row-invalid':''}"><div class="itemtop"><b>🧪 ${esc(x.nome||'Exame')}</b><span class="tag">${invalid?'⚠️ Revisar':esc(status)}</span></div><p>${x.data?fmt(x.data):'⚠️ Data não informada'}<br><b>Status:</b> ${esc(status)}<br><b>Resultado:</b> ${esc(x.res||'Resultado não informado')}<br>${esc(x.obs||'')}</p></div>`});
 const dataTimelineValida=v=>{
  const s=String(v??'').trim();
@@ -508,7 +508,7 @@ const textoSintomaTimeline=x=>{
 };
 let all=[...d.map(x=>({date:x.data,type:'😣 Sintoma',text:textoSintomaTimeline(x)})),...c.map(x=>({date:x.data,type:'👨‍⚕️ Consulta',text:x.esp||'Consulta registrada'})),...m.map(x=>({date:x.inicio||x.data,type:'💊 Medicamento',text:x.nome||'Medicamento registrado'})),...e.map(x=>({date:x.data,type:'🧪 Exame',text:x.nome||'Exame registrado'}))].filter(x=>dataTimelineValida(x.date)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
 $('tl').innerHTML=all.length?all.map(x=>`<div class="tl"><b>${x.type}</b> <span class="tag">${esc(fmt(x.date))}</span><p>${esc(x.text)}</p></div>`).join(''):'<div class="empty">Nenhum evento registrado.</div>';
-let last=all[0];$('ultimo').innerHTML=last?`<b>${last.type}</b><br>${esc(last.text)}<br><span class="muted">${last.date}</span>`:'Ainda não há registros.';
+let last=all[0];$('ultimo').innerHTML=last?`<b>${last.type}</b><br>${esc(last.text)}<br><span class="muted">${formatDateBR(last.date)}</span>`:'Ainda não há registros.';
 let alert=findAlerts(d);$('alertaHome').className=alert?'danger':'safe';$('alertaHome').innerHTML=alert?alert:'Nenhum sinal de alerta automático encontrado nos registros.';
 let vals=d.slice(-10);$('chart').innerHTML=vals.length?vals.map(x=>`<div class="bar" style="height:${Math.max(8,x.int*10)}%"><span>${x.int}</span><small>${String(x.local).slice(0,7)}</small></div>`).join(''):'<div class="muted" style="margin:auto">Registre sintomas para ver a evolução.</div>';
 if($('homeSummary')){
@@ -1351,10 +1351,10 @@ function imprimirPerguntasConsulta(){const box=$('perguntasGeradas');const itens
 function gerarRelatorio(){
  const p=get(K.p)[0]||{},d=get(K.d),c=get(K.c),m=get(K.m),e=get(K.e);
  const body=`<div class="box"><b>Nome:</b> ${esc(p.nome||'Não informado')}<br><b>Informações importantes:</b> ${esc(p.info||'—')}<br><b>Alergias:</b> ${esc(p.alerg||'—')}</div>
- <h2>Sintomas</h2><ul>${d.length?d.map(x=>`<li>${x.data} — ${esc(x.local)}, intensidade ${x.int}/10, ${esc(x.tipo)}. ${esc(x.sint||'')}</li>`).join(''):'<li>Nenhum registrado.</li>'}</ul>
- <h2>Consultas</h2><ul>${c.length?c.map(x=>`<li>${x.data} — ${esc(x.esp)}, ${esc(x.med||'')}. ${esc(x.obs||'')}</li>`).join(''):'<li>Nenhuma registrada.</li>'}</ul>
+ <h2>Sintomas</h2><ul>${d.length?d.map(x=>`<li>${formatDateBR(x.data)} — ${esc(x.local)}, intensidade ${x.int}/10, ${esc(x.tipo)}. ${esc(x.sint||'')}</li>`).join(''):'<li>Nenhum registrado.</li>'}</ul>
+ <h2>Consultas</h2><ul>${c.length?c.map(x=>`<li>${formatDateBR(x.data)} — ${esc(x.esp)}, ${esc(x.med||'')}. ${esc(x.obs||'')}</li>`).join(''):'<li>Nenhuma registrada.</li>'}</ul>
  <h2>Medicamentos</h2><ul>${m.length?m.map(x=>`<li>${esc(x.nome)} — ${esc(x.dose||'')} — ${esc(x.freq||'')}</li>`).join(''):'<li>Nenhum registrado.</li>'}</ul>
- <h2>Exames</h2><ul>${e.length?e.map(x=>`<li>${x.data} — ${esc(x.nome)}: ${esc(x.res||'')}</li>`).join(''):'<li>Nenhum registrado.</li>'}</ul>`;
+ <h2>Exames</h2><ul>${e.length?e.map(x=>`<li>${formatDateBR(x.data)} — ${esc(x.nome)}: ${esc(x.res||'')}</li>`).join(''):'<li>Nenhum registrado.</li>'}</ul>`;
  openReport('Resumo de Saúde',body);
 }
 // V4.55 — inicialização da aplicação separada do sistema de menus
