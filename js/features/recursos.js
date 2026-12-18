@@ -25,7 +25,7 @@ function backupExcluded(k){
  return k==='msa2_pin'||k==='msa2_theme'||k==='msa2_import_diagnostic_tmp'||
   k==='msa2_rascunhos_painel_fechado'||k.startsWith('msa2_backup_')||k.includes('__corrompido_backup_')||
   k.startsWith('msa2_onboarding')||k.startsWith('msa2_update_attempt_')||
-  /* V7.84: estado da interface gravado como texto puro (não são dados de saúde e quebravam o backup) */
+  /* V7.93: estado da interface gravado como texto puro (não são dados de saúde e quebravam o backup) */
   k==='msa2_primeiros_passos_v714'||k==='msa2_perfil_lembrete_v714'||k==='msa2_experience_choice_v765'||k==='msa2_experiencia_global'||k==='msa2_notifications'||k.startsWith('msa2_alerta_')||k.startsWith('msa2_nav_')||k.startsWith('msa2_home_expandida');
 }
 function backupLogicalKeys(){
