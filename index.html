@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Caderneta pessoal de saúde para organizar registros neste navegador. Os dados ficam neste dispositivo e o aplicativo não substitui orientação médica.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* Compatibilidade: remove qualquer onboarding legado/cacheado e libera o toque da página. */
@@ -39,7 +40,7 @@
       limpar.then(function(){
         var u=new URL(window.location.href);
         u.searchParams.set('cb',Date.now().toString());
-        u.searchParams.set('v','V7.89');
+        u.searchParams.set('v','V7.90');
         window.location.replace(u.toString());
       });
     }catch(e){}
@@ -49,7 +50,7 @@
 })();
 </script>
 
-<title>Minha Saúde IA — V7.89</title>
+<title>Minha Saúde IA — V7.90</title>
 <style>
 
 :root{--bg:#f3f6fb;--card:#fff;--text:#172033;--muted:#687386;--blue:#2563eb;--purple:#6d28d9;--green:#059669;--yellow:#d97706;--red:#dc2626;--border:#e3e8f0;--shadow:0 8px 24px rgba(20,35,70,.08)}
@@ -428,8 +429,8 @@ body.msa-exp-advanced .home-secondary-actions{display:flex}
 .home-profile-metric-chip small{font-size:10px;font-weight:700;color:#64748b;white-space:normal}
 @media(max-width:520px){.home-profile-stats{gap:6px}.home-profile-stats #homeProfileBMIChip,.home-profile-stats #homeProfileWaistChip{border-radius:10px}.home-profile-metric-chip small{font-size:9px}}
 </style>
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><script src="js/core/carregador-sob-demanda.js?v=V7.89"></script><meta name="theme-color" content="#2563eb"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/design-system.css?v=V7.89">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><script src="js/core/carregador-sob-demanda.js?v=V7.90"></script><meta name="theme-color" content="#2563eb"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/design-system.css?v=V7.90">
 
 <style id="v519-progressive-ui">
 /* V7.37 — melhorias progressivas de dashboard, favoritos e alertas */
@@ -781,7 +782,7 @@ document.addEventListener('DOMContentLoaded',checkPinGate);
 </script>
 
 <a class="msa-skip-link" href="#main-content">Pular para o conteúdo principal</a>
-<header><div class="head"><div class="brand">🩺 Minha Saúde IA <span style="font-size:12px;opacity:.8">V7.89</span></div><div class="sub">Seu diário pessoal para organizar sintomas, consultas, medicamentos e exames.</div></div></header>
+<header><div class="head"><div class="brand">🩺 Minha Saúde IA <span style="font-size:12px;opacity:.8">V7.90</span></div><div class="sub">Seu diário pessoal para organizar sintomas, consultas, medicamentos e exames.</div></div></header>
 <div class="wrap" id="main-content" tabindex="-1">
 
 <!-- V6.20 — retorno persistente, feedback de navegação e validação do perfil -->
@@ -1435,7 +1436,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="exames"><div class="card"><h2>🧪 Exame</h2><form id="eForm"><div class="grid2"><label>Nome do exame<input id="eNome" required></label><label>Data<input id="eData" type="date" required></label></div><label>Status do exame<select id="eStatus"><option value="agendado">Agendado</option><option value="realizado" selected>Realizado</option><option value="aguardando_resultado">Aguardando resultado</option><option value="resultado_disponivel">Resultado disponível</option></select></label><label>Resultado / valores importantes<textarea id="eRes"></textarea></label><label>Observações<textarea id="eObs"></textarea></label><button class="btn">💾 Salvar exame</button></form></div><div class="card" style="margin-top:13px"><h2>Exames registrados</h2><div id="listE" class="list"></div></div></section>
 
 <section id="perfil"><div class="card"><h2>👤 Perfil de saúde</h2><div class="muted">Informações que podem ser úteis em uma consulta.</div><form id="pForm" style="margin-top:13px"><div class="profile-photo-row"><div class="profile-photo-preview" id="profilePhotoPreview"><span>👤</span></div><div><label>📸 Sua foto<input id="pFoto" type="file" accept="image/*"></label><div class="muted" style="margin-top:6px">Use uma foto frontal. Ela fica armazenada apenas neste navegador.</div></div></div><div class="grid2"><label>Nome<input id="pNome"></label><label>Data de nascimento<input id="pNasc" type="date" max="2026-10-12" autocomplete="bday"></label></div>
-<div class="grid2"><label>Idade<input id="pIdade" type="number" min="0" max="130" placeholder="Ex.: 37"></label><label>Peso aproximado (kg)<input id="pPeso" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="Ex.: 80,5" aria-describedby="pPesoHelp"><span id="pPesoHelp" class="muted">Use kg; aceita vírgula ou ponto decimal.</span></label></div><div class="grid2"><label>Sexo <span style="color:#dc2626">*</span><select id="pSexo" required><option value="">Selecione</option><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option><option value="Outro">Outro</option></select></label><label>Tipo sanguíneo<select id="pSangue"><option value="">Não informado</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label></div>
+<div class="grid2"><label>Idade<input id="pIdade" type="number" inputmode="numeric" min="0" max="130" placeholder="Ex.: 37"></label><label>Peso aproximado (kg)<input id="pPeso" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="Ex.: 80,5" aria-describedby="pPesoHelp"><span id="pPesoHelp" class="muted">Use kg; aceita vírgula ou ponto decimal.</span></label></div><div class="grid2"><label>Sexo <span style="color:#dc2626">*</span><select id="pSexo" required><option value="">Selecione</option><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option><option value="Outro">Outro</option></select></label><label>Tipo sanguíneo<select id="pSangue"><option value="">Não informado</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label></div>
 <div class="card" style="margin:12px 0;background:#fff7fb;border-color:#fbcfe8">
 <h3 style="margin:0 0 6px">💞 Relacionamento atual</h3>
 <label>Companheiro(a) / cônjuge<select id="pConjugeFamiliarId"><option value="">Sem vínculo no momento</option></select></label>
@@ -1493,13 +1494,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="muted">Esses dados ajudam o aplicativo a contextualizar seu peso, atividade física, rotina de trabalho e hidratação.</div>
 <div class="grid2" style="margin-top:10px">
 <label>🏋️ Vai à academia?<select id="pAcademia"><option value="">Não informado</option><option>Sim</option><option>Não</option></select></label>
-<label>📅 Quantas vezes por semana?<input id="pAcademiaFreq" type="number" min="0" max="14" step="1" placeholder="Ex.: 4"></label>
+<label>📅 Quantas vezes por semana?<input id="pAcademiaFreq" type="number" inputmode="numeric" min="0" max="14" step="1" placeholder="Ex.: 4"></label>
 <label>💼 Trabalho predominante<select id="pTrabalhoTipo"><option value="">Não informado</option><option>Sentado</option><option>Em pé</option><option>Misto</option><option>Ativo / em movimento</option></select></label>
-<label>⏱️ Horas sentado por dia<input id="pHorasSentado" type="number" min="0" max="24" step="0.5" placeholder="Ex.: 6"></label>
-<label>⏱️ Horas em pé por dia<input id="pHorasPe" type="number" min="0" max="24" step="0.5" placeholder="Ex.: 3"></label>
-<label>💧 Água que bebe por dia (litros)<input id="pAguaDia" type="number" min="0" max="15" step="0.1" placeholder="Ex.: 2,5"></label>
+<label>⏱️ Horas sentado por dia<input id="pHorasSentado" type="number" inputmode="decimal" min="0" max="24" step="0.5" placeholder="Ex.: 6"></label>
+<label>⏱️ Horas em pé por dia<input id="pHorasPe" type="number" inputmode="decimal" min="0" max="24" step="0.5" placeholder="Ex.: 3"></label>
+<label>💧 Água que bebe por dia (litros)<input id="pAguaDia" type="number" inputmode="decimal" min="0" max="15" step="0.1" placeholder="Ex.: 2,5"></label>
 <label>💧 Quantas vezes urina por dia? <span class="muted">(opcional)</span><select id="pUrinaDia"><option value="">Não informado</option><option value="0">0 vezes</option><option value="1">1 vez</option><option value="2">2 vezes</option><option value="3">3 vezes</option><option value="4">4 vezes</option><option value="5">5 vezes</option><option value="6">6 vezes</option><option value="7">7 vezes</option><option value="8">8 vezes</option><option value="9">9 vezes</option><option value="10">10 vezes</option><option value="11">11 vezes</option><option value="12">12 vezes</option><option value="13">13 vezes</option><option value="14">14 vezes</option><option value="15">15 vezes</option><option value="16">16 vezes</option><option value="17">17 vezes</option><option value="18">18 vezes</option><option value="19">19 vezes</option><option value="20">20 vezes</option><option value="21">21 vezes</option><option value="22">22 vezes</option><option value="23">23 vezes</option><option value="24">24 vezes</option><option value="25">25 vezes</option><option value="26">26 vezes</option><option value="27">27 vezes</option><option value="28">28 vezes</option><option value="29">29 vezes</option><option value="30">30 vezes</option><option value="varias">Várias vezes / não consigo contar</option></select></label>
-<label>🚽 Quantas vezes evacua por dia? <span class="muted">(opcional)</span><input id="pEvacuacaoDia" type="number" min="0" max="30" step="1" placeholder="Ex.: 1"></label>
+<label>🚽 Quantas vezes evacua por dia? <span class="muted">(opcional)</span><input id="pEvacuacaoDia" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="Ex.: 1"></label>
 <label>🌡️ Exposição a calor/suor<select id="pCalorSuor"><option value="">Não informado</option><option>Baixa</option><option>Moderada</option><option>Alta</option></select></label>
 </div>
 <div id="bodyMetrics" class="body-metrics" style="margin-top:14px"></div>
@@ -1527,8 +1528,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="repro-title"><div><h3>🌸 Saúde reprodutiva</h3><div class="muted">Informações opcionais para seu histórico e para facilitar consultas.</div></div><span>PRIVADO</span></div>
 <div class="grid2">
 <label>🩸 Última menstruação<input id="pMenstruacao" type="date"></label>
-<label>📆 Ciclo menstrual (dias)<input id="pCiclo" type="number" min="1" max="100" placeholder="Ex.: 28"></label>
-<label>🩸 Duração média do sangramento (dias)<input id="pDuracaoMenstr" type="number" min="1" max="30" placeholder="Ex.: 5"></label>
+<label>📆 Ciclo menstrual (dias)<input id="pCiclo" type="number" inputmode="numeric" min="1" max="100" placeholder="Ex.: 28"></label>
+<label>🩸 Duração média do sangramento (dias)<input id="pDuracaoMenstr" type="number" inputmode="numeric" min="1" max="30" placeholder="Ex.: 5"></label>
 <div class="card" style="margin-top:13px;background:#fff;border-color:#f0dce8">
 <h3 style="margin-top:0">🩸 Diário do ciclo menstrual</h3>
 <div class="muted">Registre o início de cada menstruação. O aplicativo calcula o intervalo entre os ciclos e mostra uma média com base apenas nos seus registros. A previsão é aproximada e não indica ovulação ou fertilidade.</div>
@@ -1537,7 +1538,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <label>📅 Início da menstruação<input id="cicloInicio" type="date" required></label>
 <label>📅 Fim da menstruação<input id="cicloFim" type="date"></label>
 <label>🩸 Fluxo<select id="cicloFluxo"><option value="">Não informado</option><option>Leve</option><option>Moderado</option><option>Intenso</option></select></label>
-<label>😣 Cólicas/dor (0–10)<input id="cicloDor" type="number" min="0" max="10" step="1"></label>
+<label>😣 Cólicas/dor (0–10)<input id="cicloDor" type="number" inputmode="numeric" min="0" max="10" step="1"></label>
 </div>
 <label>📝 Observação (opcional)<input id="cicloObs" placeholder="Ex.: sintomas, alterações ou observações"></label>
 <button type="button" class="btn green">💾 Registrar ciclo</button>
@@ -1547,14 +1548,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <label>🔄 Regularidade do ciclo<select id="pRegularidade"><option value="">Não informado</option><option>Regular</option><option>Irregular</option></select></label>
 <div class="grid2">
-<label>💗 Mínimo de relações sexuais por semana<input id="pSexoFreqMin" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 1"></label>
-<label>💗 Máximo de relações sexuais por semana<input id="pSexoFreqMax" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 4"></label>
+<label>💗 Mínimo de relações sexuais por semana<input id="pSexoFreqMin" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Ex.: 1"></label>
+<label>💗 Máximo de relações sexuais por semana<input id="pSexoFreqMax" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Ex.: 4"></label>
 </div>
-<label>🔞 Masturbação — vezes por dia<input id="pMasturbacaoDia" type="number" min="0" max="50" step="1" placeholder="Ex.: 1"></label>
+<label>🔞 Masturbação — vezes por dia<input id="pMasturbacaoDia" type="number" inputmode="numeric" min="0" max="50" step="1" placeholder="Ex.: 1"></label>
 <label>🛡️ Uso de preservativo<select id="pCamisinha"><option value="">Prefiro não informar</option><option>Sempre</option><option>Às vezes</option><option>Nunca</option></select></label>
 <label>🤰 Já engravidou?<select id="pEngravidou"><option value="">Prefiro não informar</option><option>Sim</option><option>Não</option></select></label>
 <label>👶 Já foi mãe?<select id="pMae"><option value="">Prefiro não informar</option><option>Sim</option><option>Não</option></select></label>
-<label>🤰 Número de gestações<input id="pGestacoes" type="number" min="0" max="30" placeholder="Se quiser informar"></label>
+<label>🤰 Número de gestações<input id="pGestacoes" type="number" inputmode="numeric" min="0" max="30" placeholder="Se quiser informar"></label>
 </div>
 <label>📝 Histórico reprodutivo / observações<textarea id="pReproObs" placeholder="Ex.: DIU, menopausa, gravidez anterior, observações que queira registrar..."></textarea></label>
 <div id="contraceptiveBox" class="contraceptive-box" style="display:none">
@@ -1588,7 +1589,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <section id="acompanhamento"><div class="card"><h2>📊 Acompanhamento</h2><div class="muted">Acompanhe sinais registrados, lembretes, vacinas e informações importantes.</div>
-<div class="grid2" style="margin-top:13px"><div class="card"><h3>❤️ Sinais vitais</h3><form id="vForm"><div class="grid2"><label>Data/hora<input id="vData" type="datetime-local" required></label><label>Peso (kg)<input id="vPeso" type="number" step="0.1"></label></div><div class="grid2"><label>Pressão<input id="vPressao" placeholder="Ex.: 120/80"></label><label>Batimentos (bpm)<input id="vFC" type="number"></label></div><div class="grid2"><label>Temperatura (°C)<input id="vTemp" type="number" step="0.1"></label><label>Glicemia<input id="vGlic" type="number"></label></div><div class="grid2"><label>Saturação (%)<input id="vSat" type="number"></label><label>Observações<input id="vObs"></label></div><button class="btn">💾 Salvar sinal vital</button></form><div id="vList" class="list" style="margin-top:10px"></div></div>
+<div class="grid2" style="margin-top:13px"><div class="card"><h3>❤️ Sinais vitais</h3><form id="vForm"><div class="grid2"><label>Data/hora<input id="vData" type="datetime-local" required></label><label>Peso (kg)<input id="vPeso" type="number" inputmode="decimal" step="0.1"></label></div><div class="grid2"><label>Pressão<input id="vPressao" placeholder="Ex.: 120/80"></label><label>Batimentos (bpm)<input id="vFC" type="number" inputmode="numeric"></label></div><div class="grid2"><label>Temperatura (°C)<input id="vTemp" type="number" inputmode="decimal" step="0.1"></label><label>Glicemia<input id="vGlic" type="number" inputmode="numeric"></label></div><div class="grid2"><label>Saturação (%)<input id="vSat" type="number" inputmode="numeric"></label><label>Observações<input id="vObs"></label></div><button class="btn">💾 Salvar sinal vital</button></form><div id="vList" class="list" style="margin-top:10px"></div></div>
 <div class="card contraceptive-tracker" style="margin-top:13px"><h3>💊 Anticoncepcional diário</h3><div class="muted">Acompanhe dia a dia se a dose foi registrada como tomada ou não tomada.</div><div id="anticoncepcionalToday" style="margin-top:10px"></div><div id="anticoncepcionalHistory" class="list" style="margin-top:10px"></div></div><div class="card"><h3>🔔 Lembretes</h3><form id="rForm"><label>O que lembrar?<input id="rNome" required placeholder="Ex.: tomar medicamento"></label><div class="grid2"><label>Data e hora<input id="rData" type="datetime-local" required></label><label>Tipo<select id="rTipo"><option>Medicamento</option><option>Consulta</option><option>Exame</option><option>Outro</option></select></div><button class="btn green">➕ Criar lembrete</button></form><div id="rList" class="list" style="margin-top:10px"></div><div class="alert warn" style="margin-top:10px">🔔 O lembrete funciona enquanto o aplicativo estiver aberto. Se o navegador permitir notificações, ele também pode mostrar um aviso.</div></div></div>
 <div class="card" id="medidasCorporaisCard" style="margin-top:13px">
  <div class="dash-section-title">
@@ -1597,18 +1598,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <form id="medidasForm" style="margin-top:10px">
   <div class="grid2">
    <label>📅 Data da medição<input id="medidasData" type="date" required></label>
-   <label>⚖️ Peso nesta medição (kg)<input id="medidasPeso" type="number" min="1" max="500" step="0.1" placeholder="Usa o peso do perfil"></label>
+   <label>⚖️ Peso nesta medição (kg)<input id="medidasPeso" type="number" inputmode="decimal" min="1" max="500" step="0.1" placeholder="Usa o peso do perfil"></label>
   </div>
   <div class="alert safe" style="margin:8px 0">📏 Altura do perfil: <b id="medidasAlturaAtual">—</b>. O IMC será calculado automaticamente com altura e peso disponíveis.</div>
   <div class="grid2">
-   <label>💪 Bíceps (cm)<input id="medidasBiceps" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 35,5"></label>
-   <label>🟠 Barriga / cintura (cm)<input id="medidasBarriga" type="number" min="0" max="250" step="0.1" placeholder="Ex.: 90"></label>
-   <label>🍑 Glúteos / quadril (cm)<input id="medidasGluteos" type="number" min="0" max="250" step="0.1" placeholder="Ex.: 100"></label>
-   <label>🦵 Panturrilha (cm)<input id="medidasPanturrilha" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 38"></label>
+   <label>💪 Bíceps (cm)<input id="medidasBiceps" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Ex.: 35,5"></label>
+   <label>🟠 Barriga / cintura (cm)<input id="medidasBarriga" type="number" inputmode="decimal" min="0" max="250" step="0.1" placeholder="Ex.: 90"></label>
+   <label>🍑 Glúteos / quadril (cm)<input id="medidasGluteos" type="number" inputmode="decimal" min="0" max="250" step="0.1" placeholder="Ex.: 100"></label>
+   <label>🦵 Panturrilha (cm)<input id="medidasPanturrilha" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Ex.: 38"></label>
   </div>
   <div class="grid2">
-   <label>🦵 Coxa (cm)<input id="medidasCoxa" type="number" min="0" max="150" step="0.1" placeholder="Opcional"></label>
-   <label>🫁 Peito / tórax (cm)<input id="medidasPeito" type="number" min="0" max="200" step="0.1" placeholder="Opcional"></label>
+   <label>🦵 Coxa (cm)<input id="medidasCoxa" type="number" inputmode="decimal" min="0" max="150" step="0.1" placeholder="Opcional"></label>
+   <label>🫁 Peito / tórax (cm)<input id="medidasPeito" type="number" inputmode="decimal" min="0" max="200" step="0.1" placeholder="Opcional"></label>
   </div>
   <label>📝 Observações<input id="medidasObs" placeholder="Ex.: medido após treino, em jejum..."></label>
   <button class="btn green">💾 Salvar medidas</button>
@@ -1628,14 +1629,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="nutricao" data-feature="nutricao"><div class="card"><h2>🥗 Nutrição e Suplementação</h2><div class="muted">Registre hábitos, suplementos, reações alimentares e hidratação para acompanhar sua rotina.</div>
 <div class="grid2" style="margin-top:13px">
 <div class="card"><h3>🍎 Diário de alimentação</h3><form id="nutriForm"><label>Data<input id="nutriData" type="date" required></label><label>Refeições / hábitos<textarea id="nutriTexto" required placeholder="Ex.: café da manhã, almoço, frutas, ultraprocessados, jejum..."></textarea></label><label>Foto (opcional)<input id="nutriFoto" type="file" accept="image/*"></label><button class="btn">💾 Registrar alimentação</button></form><div id="nutriList" class="list" style="margin-top:10px"></div></div>
-<div class="card"><h3>💊 Suplementos e vitaminas</h3><form id="suplForm"><div class="grid2"><label>Produto<input id="suplNome" required placeholder="Ex.: vitamina D"></label><label>Dose<input id="suplDose" placeholder="Ex.: 5000 UI"></label></div><div class="grid2"><label>Horário<input id="suplHora" type="time"></label><label>Estoque<input id="suplEstoque" type="number" min="0" placeholder="Qtd."></label></div><label>Observações<input id="suplObs"></label><button class="btn">💾 Salvar suplemento</button></form><div id="suplList" class="list" style="margin-top:10px"></div><div class="alert warn" style="margin-top:10px">ℹ️ Suplementos não são medicamentos. Registre o que você usa e converse com profissional habilitado sobre necessidade e uso seguro. </div></div></div>
+<div class="card"><h3>💊 Suplementos e vitaminas</h3><form id="suplForm"><div class="grid2"><label>Produto<input id="suplNome" required placeholder="Ex.: vitamina D"></label><label>Dose<input id="suplDose" placeholder="Ex.: 5000 UI"></label></div><div class="grid2"><label>Horário<input id="suplHora" type="time"></label><label>Estoque<input id="suplEstoque" type="number" inputmode="numeric" min="0" placeholder="Qtd."></label></div><label>Observações<input id="suplObs"></label><button class="btn">💾 Salvar suplemento</button></form><div id="suplList" class="list" style="margin-top:10px"></div><div class="alert warn" style="margin-top:10px">ℹ️ Suplementos não são medicamentos. Registre o que você usa e converse com profissional habilitado sobre necessidade e uso seguro. </div></div></div>
 <div class="grid2" style="margin-top:13px">
 <div class="card"><h3>⚠️ Intolerâncias e reações alimentares</h3><form id="foodForm"><div class="grid2"><label>Alimento<input id="foodNome" required></label><label>Reação<input id="foodReacao" required placeholder="Ex.: desconforto, coceira..."></label></div><label>Data<input id="foodData" type="date"></label><label>Observações<textarea id="foodObs"></textarea></label><button class="btn">💾 Registrar reação</button></form><div id="foodList" class="list" style="margin-top:10px"></div></div>
-<div class="card"><h3>💧 Água</h3><form id="aguaForm"><div class="grid2"><label>Data<input id="aguaData" type="date" required></label><label>Quantidade (ml)<input id="aguaQtd" type="number" min="0" step="50" required></label></div><label>Meta do dia (ml)<input id="aguaMeta" type="number" min="0" step="50" placeholder="Opcional"></label><button class="btn green">💾 Registrar água</button></form><div id="aguaList" class="list" style="margin-top:10px"></div><div id="aguaResumo" class="alert safe" style="margin-top:10px"></div></div></div></div></section>
+<div class="card"><h3>💧 Água</h3><form id="aguaForm"><div class="grid2"><label>Data<input id="aguaData" type="date" required></label><label>Quantidade (ml)<input id="aguaQtd" type="number" inputmode="numeric" min="0" step="50" required></label></div><label>Meta do dia (ml)<input id="aguaMeta" type="number" inputmode="numeric" min="0" step="50" placeholder="Opcional"></label><button class="btn green">💾 Registrar água</button></form><div id="aguaList" class="list" style="margin-top:10px"></div><div id="aguaResumo" class="alert safe" style="margin-top:10px"></div></div></div></div></section>
 
 <section id="sono" data-feature="sonoBem"><div class="card"><h2>😴 Sono e Bem-estar Mental</h2><div class="muted">Registre sono, estresse, ansiedade e possíveis gatilhos para observar sua evolução ao longo do tempo.</div>
 <div class="grid2" style="margin-top:13px">
-<div class="card"><h3>🌙 Minha rotina habitual de sono</h3><div class="muted">Informe os horários que você normalmente dorme e acorda. O aplicativo calcula automaticamente o total de horas dormidas.</div><form id="sonoForm" style="margin-top:12px"><div class="grid2"><label>🌙 Normalmente durmo às<input id="sonoDormiu" type="time" required></label><label>☀️ Normalmente acordo às<input id="sonoAcordou" type="time" required></label></div><div class="grid2"><label>🚽 Normalmente acordo para fazer xixi<input id="sonoXixi" type="number" min="0" max="20" step="1" value="0"></label><label>😣 Normalmente acordo com dor<input id="sonoDor" type="number" min="0" max="20" step="1" value="0"></label></div><label>📝 Observação (opcional)<input id="sonoObs" placeholder="Ex.: acordei várias vezes"></label><button class="btn green">💾 Salvar rotina de sono</button></form><div id="sonoList" class="list" style="margin-top:10px"></div></div>
+<div class="card"><h3>🌙 Minha rotina habitual de sono</h3><div class="muted">Informe os horários que você normalmente dorme e acorda. O aplicativo calcula automaticamente o total de horas dormidas.</div><form id="sonoForm" style="margin-top:12px"><div class="grid2"><label>🌙 Normalmente durmo às<input id="sonoDormiu" type="time" required></label><label>☀️ Normalmente acordo às<input id="sonoAcordou" type="time" required></label></div><div class="grid2"><label>🚽 Normalmente acordo para fazer xixi<input id="sonoXixi" type="number" inputmode="numeric" min="0" max="20" step="1" value="0"></label><label>😣 Normalmente acordo com dor<input id="sonoDor" type="number" inputmode="numeric" min="0" max="20" step="1" value="0"></label></div><label>📝 Observação (opcional)<input id="sonoObs" placeholder="Ex.: acordei várias vezes"></label><button class="btn green">💾 Salvar rotina de sono</button></form><div id="sonoList" class="list" style="margin-top:10px"></div></div>
 <div class="card"><h3>🧠 Estresse e ansiedade</h3>
 <div class="muted" style="margin-bottom:10px">Opcional — não é teste nem diagnóstico. Responda apenas o que quiser. Você pode pular esta seção e salvar seu perfil normalmente.</div>
 <div class="alert safe" style="margin-bottom:12px">📅 Pense em como você se sentiu nos últimos <b>14 dias</b>. Não existe resposta certa ou errada.</div>
@@ -1691,7 +1692,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="card" id="msaPartnerManageCard" style="margin-top:14px;border:1px solid #dbe5ff;border-radius:18px"><h3>👥 Gerenciar relacionamentos e perfis</h3><p class="muted">Aqui você pode abrir o perfil, encerrar um relacionamento mantendo o histórico, reativar um relacionamento ou excluir permanentemente o perfil e os registros dessa pessoa.</p><div class="alert warn" style="margin-top:10px">💔 Encerrar relação preserva os dados. Excluir perfil apaga os registros de saúde associados e não pode ser desfeito.</div><div id="msaPartnerProfilesList"></div></div>\n <div class="card" style="margin-top:14px;border-radius:18px"><h3>🩺 O que pode entrar no perfil?</h3><div class="grid2"><div><b>📏 Dados e rotina</b><p class="muted">Altura, peso, medidas, academia, sono e hábitos.</p></div><div><b>💊 Saúde e tratamentos</b><p class="muted">Condições conhecidas, alergias, medicamentos, vitaminas e suplementos.</p></div><div><b>🗓️ Acompanhamento</b><p class="muted">Consultas, exames, sintomas e vacinas que a pessoa decidir informar.</p></div><div><b>🧬 Histórico familiar</b><p class="muted">Antecedentes conhecidos, sempre marcando o que não souber.</p></div></div></div>
 </section>
 
-<section id="familiares"><div class="card"><h2>👨‍👩‍👧‍👦 Familiares</h2><div class="muted">Cadastre familiares ou pessoas próximas separadamente do seu perfil. Você pode acompanhar cônjuge, namorado(a), companheiro(a), filhos, pais ou outra pessoa com dados individuais de saúde, sem misturar os registros.</div><div class="alert safe" style="margin-top:12px">🔒 Os dados desta área ficam separados do seu perfil principal e armazenados neste navegador. Ao abrir uma IA externa, o aplicativo mostrará uma prévia e pedirá sua confirmação antes do compartilhamento.</div><div class="card" id="familiaCadastroCard" style="margin-top:13px"><h3>💞 Adicionar pessoa ao meu círculo de saúde</h3><p class="muted">Cadastre seu parceiro(a) ou alguém que você ajuda a acompanhar. Informe apenas dados que tem autorização para registrar.</p><form id="familiarForm" style="margin-top:10px"><div class="grid2"><label>Nome <span style="color:#dc2626">*</span><input id="fNome" required placeholder="Ex.: João"></label><label>Parentesco<select id="fParentesco"><option>Marido</option><option>Esposa</option><option>Cônjuge</option><option>Namorado(a)</option><option>Companheiro(a)</option><option>Parceiro(a)</option><option>Ficante</option><option>Outra relação afetiva</option><option>Filho(a)</option><option>Pai</option><option>Mãe</option><option>Irmão/irmã</option><option>Avô/avó</option><option>Tia</option><option>Tio</option><option>Primo(a)</option><option>Neto/neta</option><option>Sobrinho/sobrinha</option><option>Outro</option></select></label></div><div class="grid2"><label>Sexo<select id="fSexo"><option value="">Não informado</option><option>Masculino</option><option>Feminino</option><option>Outro</option></select></label><label>Data de nascimento (opcional)<input id="fNasc" type="date"><small class="muted">Não precisa saber a data para cadastrar a pessoa. Você pode preencher depois.</small></label></div><div class="grid2"><label>Idade (opcional)<input id="fIdade" type="number" min="0" max="130"></label><label>Tipo sanguíneo<select id="fSangue"><option value="">Não informado</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label></div><div class="grid2"><label>❤️ Situação<select id="fStatusFamiliar"><option value="Vivo" selected>💚 Vivo (padrão)</option><option value="Falecido">🕊️ Falecido</option><option value="Não informado">Não informado</option></select></label><label>📅 Data de falecimento (obrigatória se falecido)<input id="fDataFalecimento" type="date" disabled></label></div><label>🕊️ Causa do falecimento (opcional)<input id="fCausaFalecimento" placeholder="Ex.: causa conhecida ou não informada" disabled></label><div class="fam-vinc-box" id="fVinculosBox"><b>👪 Vínculos familiares (opcional)</b><small>Pai e mãe são opcionais. Para parentes por afinidade (como a esposa de um tio), esses vínculos ficam separados e não entram na sua árvore genealógica. O cônjuge é o vínculo usado para mostrar essa relação.</small><div class="grid2"><label>👨 Pai<select id="fPai"><option value="">Não informado</option></select></label><label>👩 Mãe<select id="fMae"><option value="">Não informado</option></select></label></div><label>💍 Cônjuge / pessoa vinculada<select id="fConjuge"><option value="">Não vinculado</option></select></label><label class="fam-chk"><input type="checkbox" id="fConjugeTodas"> Mostrar todas as pessoas na lista de cônjuge</label><small id="fConjugeDica"></small></div><label>🧠 Condição principal<input id="fCondicao" placeholder="Ex.: Alzheimer / demência"></label><label>🚨 Alergias<textarea id="fAlergias" placeholder="Medicamentos, alimentos ou outras alergias..."></textarea></label><label>📞 Contato / responsável<input id="fContato" placeholder="Telefone ou pessoa de referência"></label><label>📌 Observações importantes<textarea id="fObs" placeholder="Informações úteis para consultas e cuidados."></textarea></label><button class="btn green">💾 Cadastrar familiar</button></form></div><div class="card" id="familiaPessoasCard" style="margin-top:13px"><h3>👥 Pessoas cadastradas</h3><div id="familiaresList" class="familiar-people-list" style="margin-top:10px"></div></div><div id="familiarDetalhe" style="margin-top:13px"></div></div></section>
+<section id="familiares"><div class="card"><h2>👨‍👩‍👧‍👦 Familiares</h2><div class="muted">Cadastre familiares ou pessoas próximas separadamente do seu perfil. Você pode acompanhar cônjuge, namorado(a), companheiro(a), filhos, pais ou outra pessoa com dados individuais de saúde, sem misturar os registros.</div><div class="alert safe" style="margin-top:12px">🔒 Os dados desta área ficam separados do seu perfil principal e armazenados neste navegador. Ao abrir uma IA externa, o aplicativo mostrará uma prévia e pedirá sua confirmação antes do compartilhamento.</div><div class="card" id="familiaCadastroCard" style="margin-top:13px"><h3>💞 Adicionar pessoa ao meu círculo de saúde</h3><p class="muted">Cadastre seu parceiro(a) ou alguém que você ajuda a acompanhar. Informe apenas dados que tem autorização para registrar.</p><form id="familiarForm" style="margin-top:10px"><div class="grid2"><label>Nome <span style="color:#dc2626">*</span><input id="fNome" required placeholder="Ex.: João"></label><label>Parentesco<select id="fParentesco"><option>Marido</option><option>Esposa</option><option>Cônjuge</option><option>Namorado(a)</option><option>Companheiro(a)</option><option>Parceiro(a)</option><option>Ficante</option><option>Outra relação afetiva</option><option>Filho(a)</option><option>Pai</option><option>Mãe</option><option>Irmão/irmã</option><option>Avô/avó</option><option>Tia</option><option>Tio</option><option>Primo(a)</option><option>Neto/neta</option><option>Sobrinho/sobrinha</option><option>Outro</option></select></label></div><div class="grid2"><label>Sexo<select id="fSexo"><option value="">Não informado</option><option>Masculino</option><option>Feminino</option><option>Outro</option></select></label><label>Data de nascimento (opcional)<input id="fNasc" type="date"><small class="muted">Não precisa saber a data para cadastrar a pessoa. Você pode preencher depois.</small></label></div><div class="grid2"><label>Idade (opcional)<input id="fIdade" type="number" inputmode="numeric" min="0" max="130"></label><label>Tipo sanguíneo<select id="fSangue"><option value="">Não informado</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label></div><div class="grid2"><label>❤️ Situação<select id="fStatusFamiliar"><option value="Vivo" selected>💚 Vivo (padrão)</option><option value="Falecido">🕊️ Falecido</option><option value="Não informado">Não informado</option></select></label><label>📅 Data de falecimento (obrigatória se falecido)<input id="fDataFalecimento" type="date" disabled></label></div><label>🕊️ Causa do falecimento (opcional)<input id="fCausaFalecimento" placeholder="Ex.: causa conhecida ou não informada" disabled></label><div class="fam-vinc-box" id="fVinculosBox"><b>👪 Vínculos familiares (opcional)</b><small>Pai e mãe são opcionais. Para parentes por afinidade (como a esposa de um tio), esses vínculos ficam separados e não entram na sua árvore genealógica. O cônjuge é o vínculo usado para mostrar essa relação.</small><div class="grid2"><label>👨 Pai<select id="fPai"><option value="">Não informado</option></select></label><label>👩 Mãe<select id="fMae"><option value="">Não informado</option></select></label></div><label>💍 Cônjuge / pessoa vinculada<select id="fConjuge"><option value="">Não vinculado</option></select></label><label class="fam-chk"><input type="checkbox" id="fConjugeTodas"> Mostrar todas as pessoas na lista de cônjuge</label><small id="fConjugeDica"></small></div><label>🧠 Condição principal<input id="fCondicao" placeholder="Ex.: Alzheimer / demência"></label><label>🚨 Alergias<textarea id="fAlergias" placeholder="Medicamentos, alimentos ou outras alergias..."></textarea></label><label>📞 Contato / responsável<input id="fContato" placeholder="Telefone ou pessoa de referência"></label><label>📌 Observações importantes<textarea id="fObs" placeholder="Informações úteis para consultas e cuidados."></textarea></label><button class="btn green">💾 Cadastrar familiar</button></form></div><div class="card" id="familiaPessoasCard" style="margin-top:13px"><h3>👥 Pessoas cadastradas</h3><div id="familiaresList" class="familiar-people-list" style="margin-top:10px"></div></div><div id="familiarDetalhe" style="margin-top:13px"></div></div></section>
 <section id="familia"><div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><div><h2>👨‍👩‍👧 Histórico Familiar e Genética</h2><div class="muted">Organize antecedentes familiares para levar informações mais completas às consultas.</div></div><div class="row"><button type="button" class="btn" onclick="abrirPromptFamiliaIA()">🤖 Perguntar à IA — Família</button><button type="button" class="btn secondary" onclick="abrirImportadorRespostaFamilia()">📥 Colar resposta da IA</button></div></div>
 <div class="card" style="margin-top:13px;background:linear-gradient(135deg,#f5f8ff,#faf7ff);border-color:#dbe5ff">
  <div class="dash-section-title"><div><div style="font-size:11px;font-weight:900;letter-spacing:.06em;color:#2563eb">🤖 FAMÍLIA COM IA</div><h3 style="margin:4px 0">Organize a família em 2 passos</h3><div class="muted">A IA recebe os dados familiares e gera a ficha completa de uma vez. Depois você cola a resposta e salva tudo nos Familiares.</div></div></div>
@@ -1700,12 +1701,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <button type="button" class="action" style="min-height:100px;text-align:left" onclick="abrirImportadorRespostaFamilia()"><strong>2️⃣</strong>Colar resposta e salvar tudo<small>Familiares, doenças, remédios, consultas e crises.</small></button>
  </div>
 </div>
-<div class="card" style="margin-top:13px"><form id="famFormPage"><div class="grid2"><label>Parente <select id="famParentePage"><option>Pai</option><option>Mãe</option><option>Irmão/irmã</option><option>Avô/avó</option><option>Filho/filha</option><option>Tio/tia</option><option>Outro</option></select></label><label>Condição<input id="famCondPage" required placeholder="Ex.: diabetes, hipertensão, câncer"></label></div><div class="grid2"><label>Idade ao diagnóstico<input id="famIdadePage" type="number" min="0"></label><label>Observação<input id="famObsPage"></label></div><button class="btn">💾 Adicionar antecedente</button></form></div>
+<div class="card" style="margin-top:13px"><form id="famFormPage"><div class="grid2"><label>Parente <select id="famParentePage"><option>Pai</option><option>Mãe</option><option>Irmão/irmã</option><option>Avô/avó</option><option>Filho/filha</option><option>Tio/tia</option><option>Outro</option></select></label><label>Condição<input id="famCondPage" required placeholder="Ex.: diabetes, hipertensão, câncer"></label></div><div class="grid2"><label>Idade ao diagnóstico<input id="famIdadePage" type="number" inputmode="numeric" min="0"></label><label>Observação<input id="famObsPage"></label></div><button class="btn">💾 Adicionar antecedente</button></form></div>
 <div id="famListPage" class="list" style="margin-top:13px"></div>
 <div class="card" style="margin-top:13px"><h3>🩺 Perguntas para levar ao médico</h3><div id="famPerguntas" class="alert safe">Registre antecedentes familiares para gerar perguntas organizadas.</div><button class="btn secondary" onclick="gerarPerguntasFamilia()">✨ Gerar perguntas</button></div></div></section>
 
 <section id="lembretes"><div class="card"><h2>⏰ Central de Lembretes e Rotina</h2><div class="muted">Organize medicamentos, compras/reposições, exames e retornos. Os avisos dependem do navegador e do aplicativo estar aberto.</div>
-<div class="grid2" style="margin-top:13px"><div class="card"><h3>💊 Rotina de medicamento</h3><form id="medRotForm"><label>Medicamento<input id="medRotNome" required></label><div class="grid2"><label>Dose<input id="medRotDose"></label><label>Horário<input id="medRotHora" type="time" required></label></div><div class="grid2"><label>Estoque atual<input id="medRotEstoque" type="number" min="0"></label><label>Estoque mínimo<input id="medRotMin" type="number" min="0" value="3"></label></div><button class="btn">💾 Criar rotina</button></form><div id="medRotList" class="list" style="margin-top:10px"></div></div>
+<div class="grid2" style="margin-top:13px"><div class="card"><h3>💊 Rotina de medicamento</h3><form id="medRotForm"><label>Medicamento<input id="medRotNome" required></label><div class="grid2"><label>Dose<input id="medRotDose"></label><label>Horário<input id="medRotHora" type="time" required></label></div><div class="grid2"><label>Estoque atual<input id="medRotEstoque" type="number" inputmode="numeric" min="0"></label><label>Estoque mínimo<input id="medRotMin" type="number" inputmode="numeric" min="0" value="3"></label></div><button class="btn">💾 Criar rotina</button></form><div id="medRotList" class="list" style="margin-top:10px"></div></div>
 <div class="card"><h3>🔔 Outros lembretes</h3><form id="lembFormPage"><label>O que lembrar?<input id="lembNomePage" required></label><div class="grid2"><label>Data/hora<input id="lembDataPage" type="datetime-local" required></label><label>Tipo<select id="lembTipoPage"><option>Exame</option><option>Consulta</option><option>Compra/reposição</option><option>Outro</option></select></label></div><button class="btn green">➕ Criar lembrete</button></form><div id="lembListPage" class="list" style="margin-top:10px"></div></div></div>
 <div class="card" style="margin-top:13px"><h3>📈 Adesão aos medicamentos</h3><div class="muted">Resumo dos registros de doses feitas pelo botão “Tomei”. É apenas um registro do que foi informado.</div><div id="medAdherenceSummary" class="grid4" style="margin-top:12px"></div></div>
 <div class="card" style="margin-top:13px"><h3>📋 Próximos cuidados</h3><div id="lembAgenda" class="list"></div></div><div class="alert warn" style="margin-top:13px">🔔 Para alertas automáticos, permita notificações no navegador. Confirmações e registros ficam salvos somente neste navegador.</div></div></section>
@@ -2204,7 +2205,7 @@ REGRAS:
 <div><span>🚨 Alergias</span><b id="emAllergy">—</b></div><div><span>🩺 Condições</span><b id="emCond">—</b></div>
 <div class="wide"><span>💊 Medicamentos</span><b id="emMeds">—</b></div><div class="wide"><span>📞 Contato de emergência</span><b id="emContact">—</b></div>
 </div><div class="row emergency-actions"><button class="btn" onclick="imprimirModoEmergencia()">🖨️ Imprimir</button><button class="btn secondary" onclick="exportarResumoEmergencia()">📄 Salvar resumo</button><button class="btn red" onclick="fecharModoEmergencia()">Fechar</button></div>
-<div class="alert warn">Este cartão é apenas um resumo pessoal. Em uma emergência, procure atendimento e informe também seus documentos médicos quando disponíveis.</div></div></div><footer><button class="msa-update-fab" type="button" aria-label="Atualizar o sistema" title="Atualizar o sistema" onclick="forcarAtualizacao()">↻</button>🔒 V7.89. Perfil principal com vínculo recíproco de companheiro(a), opção de trocar ou remover. com revisão antes de salvar. Os dados são armazenados somente neste navegador. Para produção, será necessário segurança, autenticação, banco de dados e revisão especializada.</footer>
+<div class="alert warn">Este cartão é apenas um resumo pessoal. Em uma emergência, procure atendimento e informe também seus documentos médicos quando disponíveis.</div></div></div><footer><button class="msa-update-fab" type="button" aria-label="Atualizar o sistema" title="Atualizar o sistema" onclick="forcarAtualizacao()">↻</button>🔒 V7.90. Perfil principal com vínculo recíproco de companheiro(a), opção de trocar ou remover. com revisão antes de salvar. Os dados são armazenados somente neste navegador. Para produção, será necessário segurança, autenticação, banco de dados e revisão especializada.</footer>
 </div>
 
 <script>
@@ -2225,19 +2226,19 @@ REGRAS:
  window.msaStoragePerfil=perfil;
 })();
 </script>
-<script src="js/features/areas-principais-v738.js?v=V7.89" defer></script>
-<script src="js/core/constants.js?v=V7.89" defer></script>
-<script src="js/core/storage.js?v=V7.89" defer></script>
-<script src="js/core/utils.js?v=V7.89" defer></script>
-<script src="js/core/stability-v599.js?v=V7.89" defer></script>
-<script src="js/features/comeco-rapido.js?v=V7.89" defer></script>
-<script src="js/navigation/menu.js?v=V7.89" defer></script>
-<script src="js/core/app.js?v=V7.89" defer></script>
-<script src="js/features/notificacoes-remotas.js?v=V7.89" defer></script>
-<script src="js/features/perfil-compartilhado.js?v=V7.89" defer></script>
-<script src="js/features/perfil-save.js?v=V7.89" defer></script>
-<script type="text/msa-lazy" data-grupo="familia" data-src="js/features/familiares.js?v=V7.89"></script>
-<script src="js/features/recursos.js?v=V7.89" defer></script>
+<script src="js/features/areas-principais-v738.js?v=V7.90" defer></script>
+<script src="js/core/constants.js?v=V7.90" defer></script>
+<script src="js/core/storage.js?v=V7.90" defer></script>
+<script src="js/core/utils.js?v=V7.90" defer></script>
+<script src="js/core/stability-v599.js?v=V7.90" defer></script>
+<script src="js/features/comeco-rapido.js?v=V7.90" defer></script>
+<script src="js/navigation/menu.js?v=V7.90" defer></script>
+<script src="js/core/app.js?v=V7.90" defer></script>
+<script src="js/features/notificacoes-remotas.js?v=V7.90" defer></script>
+<script src="js/features/perfil-compartilhado.js?v=V7.90" defer></script>
+<script src="js/features/perfil-save.js?v=V7.90" defer></script>
+<script type="text/msa-lazy" data-grupo="familia" data-src="js/features/familiares.js?v=V7.90"></script>
+<script src="js/features/recursos.js?v=V7.90" defer></script>
 
 
 <script>
@@ -2260,12 +2261,12 @@ function iniciarImportacao(){
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-<script src="js/features/inteligencia.js?v=V7.89" defer></script>
-<script src="js/ai/importacao.js?v=V7.89" defer onload="window._importacaoScriptCarregado=true" onerror="window._importacaoScriptErro=true"></script>
-<script src="js/legacy/melhorias-primeiras.js?v=V7.89" defer></script>
-<script src="js/features/expansoes.js?v=V7.89" defer></script>
-<script src="js/ai/importacao-fluxo-v514.js?v=V7.89" defer></script>
-<script src="js/legacy/melhorias-v513.js?v=V7.89" defer></script>
+<script src="js/features/inteligencia.js?v=V7.90" defer></script>
+<script src="js/ai/importacao.js?v=V7.90" defer onload="window._importacaoScriptCarregado=true" onerror="window._importacaoScriptErro=true"></script>
+<script src="js/legacy/melhorias-primeiras.js?v=V7.90" defer></script>
+<script src="js/features/expansoes.js?v=V7.90" defer></script>
+<script src="js/ai/importacao-fluxo-v514.js?v=V7.90" defer></script>
+<script src="js/legacy/melhorias-v513.js?v=V7.90" defer></script>
 
 
 <script>
@@ -2370,7 +2371,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 
-<script src="js/reports/relatorios-v599.js?v=V7.89" defer></script>
+<script src="js/reports/relatorios-v599.js?v=V7.90" defer></script>
 
 
 
@@ -3217,12 +3218,12 @@ body.msa-dark .msa-settings-grid>label small{color:#cbd5e1}
 body.msa-reduce-motion *,body.msa-reduce-motion *::before,body.msa-reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:600px){.msa-settings-grid{grid-template-columns:minmax(0,1fr)}.msa-settings-professional .row>.btn{flex:1 1 100%;width:100%}}
 </style>
-<script src="js/features/configuracoes-profissionais.js?v=V7.89" defer></script>
-<script src="js/features/perguntas-saude.js?v=V7.89" defer></script>
-<script src="js/features/navegacao-facil.js?v=V7.89" defer></script>
-<script src="js/features/saude-facil.js?v=V7.89" defer></script>
-<script src="js/features/saude-plus.js?v=V7.89" defer></script>
-<script src="js/features/visual-saude.js?v=V7.89" defer></script>
+<script src="js/features/configuracoes-profissionais.js?v=V7.90" defer></script>
+<script src="js/features/perguntas-saude.js?v=V7.90" defer></script>
+<script src="js/features/navegacao-facil.js?v=V7.90" defer></script>
+<script src="js/features/saude-facil.js?v=V7.90" defer></script>
+<script src="js/features/saude-plus.js?v=V7.90" defer></script>
+<script src="js/features/visual-saude.js?v=V7.90" defer></script>
 
 <style id="msa-welcome-v623">
 #msaWelcomeModal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.64);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
@@ -3372,13 +3373,13 @@ body.msa-reduce-motion *,body.msa-reduce-motion *::before,body.msa-reduce-motion
  });
 })();
 </script>
-<script src="js/features/painel-intermediario.js?v=V7.89" defer></script>
-<script src="js/features/saude-avancada-v688.js?v=V7.89" defer></script>
-<script src="js/features/doencas-linha-tempo-v690.js?v=V7.89" defer></script>
-<script src="js/features/linha-tempo-melhorias-v692.js?v=V7.89" defer></script>
-<script src="js/features/perguntas-proxima-consulta-v693.js?v=V7.89" defer></script>
-<script src="js/ai/prompt-importacao-contexto-v698.js?v=V7.89" defer></script>
-<script src="js/ai/importar-facil.js?v=V7.89" defer></script>
+<script src="js/features/painel-intermediario.js?v=V7.90" defer></script>
+<script src="js/features/saude-avancada-v688.js?v=V7.90" defer></script>
+<script src="js/features/doencas-linha-tempo-v690.js?v=V7.90" defer></script>
+<script src="js/features/linha-tempo-melhorias-v692.js?v=V7.90" defer></script>
+<script src="js/features/perguntas-proxima-consulta-v693.js?v=V7.90" defer></script>
+<script src="js/ai/prompt-importacao-contexto-v698.js?v=V7.90" defer></script>
+<script src="js/ai/importar-facil.js?v=V7.90" defer></script>
 
 <style id="msaV712MissingPromptStyles">
 .home-secondary-actions .home-missing-prompt-btn{border-radius:12px!important;border:1px solid #c7d2fe!important;background:#eef2ff!important;color:#3730a3!important;padding:10px 13px!important;font-weight:850!important;cursor:pointer}
@@ -3441,13 +3442,13 @@ body.msa-reduce-motion *,body.msa-reduce-motion *::before,body.msa-reduce-motion
 })();
 </script>
 
-<script src="js/features/primeiros-passos-v714.js?v=V7.89" defer></script>
-<script src="js/features/compartilhar-perfil-basico-v715.js?v=V7.89" defer></script>
-<script type="text/msa-lazy" data-grupo="familia" data-src="js/features/familia-abas.js?v=V7.89"></script>
-<script src="js/features/cuidado-a-dois-v716.js?v=V7.89" defer></script>
-<script src="js/features/compartilhar-facil-v717.js?v=V7.89" defer></script>
+<script src="js/features/primeiros-passos-v714.js?v=V7.90" defer></script>
+<script src="js/features/compartilhar-perfil-basico-v715.js?v=V7.90" defer></script>
+<script type="text/msa-lazy" data-grupo="familia" data-src="js/features/familia-abas.js?v=V7.90"></script>
+<script src="js/features/cuidado-a-dois-v716.js?v=V7.90" defer></script>
+<script src="js/features/compartilhar-facil-v717.js?v=V7.90" defer></script>
 
-<script src="js/features/data-quality-v776.js?v=V7.89" defer></script>
+<script src="js/features/data-quality-v776.js?v=V7.90" defer></script>
 </body></html>
 
 <!-- V7.37 — correção de fechamento do menu móvel sobre as páginas -->
@@ -3524,9 +3525,9 @@ body.msa-reduce-motion *,body.msa-reduce-motion *::before,body.msa-reduce-motion
 </script>
 
 
-<script type="text/msa-lazy" data-grupo="familia" data-src="js/features/familia-inteligencia-v758.js?v=V7.89&rev=3"></script>
-<script src="js/features/dashboard-graficos-v759.js?v=V7.89" defer></script>
-<script src="js/features/cadastro-medicos-v760.js?v=V7.89" defer></script>
-<script src="js/features/configuracoes-abas-v764.js?v=V7.89" defer></script>
-<script src="js/features/navegacao-v779.js?v=V7.89" defer></script>
-<script src="js/features/backup-lembretes-v784.js?v=V7.89" defer></script>
+<script type="text/msa-lazy" data-grupo="familia" data-src="js/features/familia-inteligencia-v758.js?v=V7.90&rev=3"></script>
+<script src="js/features/dashboard-graficos-v759.js?v=V7.90" defer></script>
+<script src="js/features/cadastro-medicos-v760.js?v=V7.90" defer></script>
+<script src="js/features/configuracoes-abas-v764.js?v=V7.90" defer></script>
+<script src="js/features/navegacao-v779.js?v=V7.90" defer></script>
+<script src="js/features/backup-lembretes-v784.js?v=V7.90" defer></script>
