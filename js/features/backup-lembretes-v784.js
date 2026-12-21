@@ -1,4 +1,4 @@
-/* Minha Saúde IA — backup fora do navegador, lembretes no calendário e instalar o app (V7.93)
+/* Minha Saúde IA — backup, lembretes e reagendamento (V7.94)
  * 1 Backup: enviar o arquivo para Drive/WhatsApp/e-mail, lembrar a cada X dias, prévia detalhada antes de restaurar
  * 3 Lembretes: arquivo .ics (calendário do celular) com alarme — toca mesmo com o app fechado
  * + Instalar o app (Android/PC) ou instruções (iPhone)
@@ -266,9 +266,50 @@ function iniciar(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(iniciar,300)},{once:true});else setTimeout(iniciar,300);
 })();
 
-/* V7.91 — lembretes vencidos permanecem visíveis na central de avisos. */
+/* V7.94 — lembretes vencidos: adiar 1 hora, amanhã ou marcar como feito.
+ * O reagendamento atualiza a data do mesmo registro e preserva a data anterior; não remove chaves nem itens. */
 (function(){
-function vencidos(){var list=document.getElementById('healthAlertsList');if(!list)return;var key=window.MSA_K?.r||'msa2_lembretes',a=window.MSAStorage?.get(key);if(!Array.isArray(a))return;var now=Date.now(),html=a.map(function(x,i){var d=new Date(x.data).getTime();if(!Number.isFinite(d)||d>=now||x.concluido||x.concluido===true)return '';return '<div class="item" data-lembrete-vencido="'+i+'"><div class="itemtop"><b>🔔 '+String(x.nome||'Lembrete').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</b><span class="tag">Vencido</span></div><p>'+String(x.data||'')+' · '+String(x.tipo||'Lembrete')+'</p><div class="row"><button type="button" class="btn secondary" data-msa-concluir="'+i+'">Concluir</button></div></div>'}).filter(Boolean).join('');if(html){var marker=document.getElementById('msaV791Overdue');if(!marker){marker=document.createElement('div');marker.id='msaV791Overdue';list.prepend(marker)}marker.innerHTML=html;marker.querySelectorAll('[data-msa-concluir]').forEach(function(b){b.onclick=function(){var items=window.MSAStorage.get(key)||[],it=items[+b.dataset.msaConcluir];if(it){it.concluido=true;window.MSAStorage.set(key,items);vencidos();if(window.msaToast)window.msaToast('Lembrete concluído.')}}})}else{var old=document.getElementById('msaV791Overdue');if(old)old.remove()}}
-var old=window.renderAvisos;window.renderAvisos=function(){if(typeof old==='function')old();vencidos()};
+'use strict';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dataLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function toast(msg){if(typeof window.msaToast==='function')window.msaToast(msg);else console.info('[Minha Saúde IA]',msg)}
+function executarAcao(indice,acao){
+ var key=window.MSA_K&&window.MSA_K.r||'msa2_lembretes',items=window.MSAStorage&&window.MSAStorage.get(key);
+ if(!Array.isArray(items)){toast('Não foi possível ler os lembretes salvos. Nenhum registro foi alterado.');return}
+ var it=items[indice];if(!it){toast('Este lembrete não foi encontrado. Atualize a lista e tente novamente.');return}
+ var agora=new Date();
+ if(acao==='feito'){
+  it.concluido=true;it.concluidoEm=agora.toISOString();
+ }else{
+  var nova=new Date(agora.getTime());
+  if(acao==='1h')nova.setTime(agora.getTime()+60*60*1000);
+  else if(acao==='amanha')nova.setDate(nova.getDate()+1);
+  else return;
+  if(!it.dataOriginal)it.dataOriginal=it.data;
+  it.data=dataLocal(nova);it.adiadoEm=agora.toISOString();it.adiadoAte=nova.toISOString();
+ }
+ try{
+  var ok=window.MSAStorage.set(key,items);
+  if(ok===false)throw new Error('Falha ao persistir os dados');
+  if(typeof window.renderAvisos==='function')window.renderAvisos();else vencidos();
+  toast(acao==='feito'?'✅ Lembrete marcado como feito.':acao==='1h'?'⏰ Lembrete adiado por 1 hora.':'📅 Lembrete adiado para amanhã.');
+ }catch(e){console.error('[Minha Saúde IA] Não foi possível salvar a ação do lembrete:',e);toast('Não consegui salvar a alteração neste aparelho. O lembrete continua no horário anterior.')}
+}
+function vencidos(){
+ var list=document.getElementById('healthAlertsList');if(!list)return;
+ var key=window.MSA_K&&window.MSA_K.r||'msa2_lembretes',a=window.MSAStorage&&window.MSAStorage.get(key);if(!Array.isArray(a))return;
+ var now=Date.now(),html=a.map(function(x,i){
+  var d=new Date(x&&x.data).getTime();if(!Number.isFinite(d)||d>=now||x.concluido===true)return '';
+  return '<div class="item" data-lembrete-vencido="'+i+'"><div class="itemtop"><b>🔔 '+esc(x.nome||'Lembrete')+'</b><span class="tag">Vencido</span></div><p>'+esc(x.data||'')+' · '+esc(x.tipo||'Lembrete')+'</p><div class="row"><button type="button" class="btn secondary" data-msa-adiar="1h" data-msa-indice="'+i+'">⏰ Adiar 1 hora</button><button type="button" class="btn secondary" data-msa-adiar="amanha" data-msa-indice="'+i+'">📅 Adiar para amanhã</button><button type="button" class="btn green" data-msa-adiar="feito" data-msa-indice="'+i+'">✓ Marcar como feito</button></div></div>';
+ }).filter(Boolean).join('');
+ var marker=document.getElementById('msaV791Overdue');
+ if(html){
+  if(!marker){marker=document.createElement('div');marker.id='msaV791Overdue';list.prepend(marker)}
+  marker.innerHTML=html;
+  if(!marker.dataset.actionsBound){marker.dataset.actionsBound='1';marker.addEventListener('click',function(ev){var b=ev.target.closest('[data-msa-adiar]');if(!b)return;executarAcao(Number(b.dataset.msaIndice),b.dataset.msaAdiar)})}
+ }else if(marker)marker.remove();
+}
+var old=window.renderAvisos;
+window.renderAvisos=function(){if(typeof old==='function')old();vencidos()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vencidos,{once:true});else setTimeout(vencidos,0);
 })();
