@@ -1,3 +1,8 @@
+## V7.94 — Adiar lembretes vencidos
+- ⏰ Adicionadas as ações “Adiar 1 hora”, “Adiar para amanhã” e “Marcar como feito” na central de avisos.
+- 💾 O adiamento reagenda o mesmo lembrete no armazenamento local, preserva a data anterior e oculta o aviso até o novo horário; a conclusão grava `concluido` e `concluidoEm`.
+- 🔒 Nenhum registro ou chave existente é removido; versão visível, constantes, referências de cache e service worker sincronizados em V7.94.
+
 ## V7.93 — Robustez de dados e localStorage
 - 💾 Gravações centrais agora detectam falha/cota, avisam em português e interrompem o fluxo antes de limpar o formulário ou confirmar sucesso.
 - 🧯 Leituras JSON inválidas ou com tipo inesperado são isoladas; quando possível, uma cópia da chave corrompida é preservada com sufixo de backup, sem apagar o original.
